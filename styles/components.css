@@ -1,5 +1,6 @@
 /* ==========================================================================
    YouTube Material You — Cards, Chips, Action Pills, Channels, Comments & Menus
+   Supports both YouTube 2026 camelCase Wiz classes & legacy kebab-case classes
    ========================================================================== */
 
 /* Category Filter Chips (M3 Filter Chips) */
@@ -49,13 +50,21 @@ html[data-ytmy-enabled="true"] ytd-grid-video-renderer:hover {
   transform: translateY(-2px);
 }
 
-/* Modern yt-lockup-view-model Title & Metadata Text Sync */
+/* Modern yt-lockup-view-model & Legacy Titles / Metadata (fixes dark->light white title bug) */
+html[data-ytmy-enabled="true"] .ytLockupMetadataViewModelTitle,
+html[data-ytmy-enabled="true"] .ytLockupMetadataViewModelTitle .ytAttributedStringHost,
+html[data-ytmy-enabled="true"] .ytLockupMetadataViewModelHeadingReset,
+html[data-ytmy-enabled="true"] .yt-lockup-metadata-view-model__title,
 html[data-ytmy-enabled="true"] .yt-lockup-metadata-view-model-wiz__title,
-html[data-ytmy-enabled="true"] #video-title {
+html[data-ytmy-enabled="true"] #video-title,
+html[data-ytmy-enabled="true"] a#video-title-link {
   color: var(--m3-on-surface) !important;
 }
 
-html[data-ytmy-enabled="true"] .yt-content-metadata-view-model-wiz__metadata-text {
+html[data-ytmy-enabled="true"] .ytContentMetadataViewModelMetadataText,
+html[data-ytmy-enabled="true"] .yt-content-metadata-view-model__metadata-text,
+html[data-ytmy-enabled="true"] .yt-content-metadata-view-model-wiz__metadata-text,
+html[data-ytmy-enabled="true"] .ytContentMetadataViewModelLeadingIcon {
   color: var(--m3-on-surface-variant) !important;
 }
 
@@ -121,14 +130,37 @@ html[data-ytmy-enabled="true"] .yt-tab-shape-wiz__tab--tab-selected {
   color: var(--m3-primary) !important;
 }
 
-/* Watch Page Metadata, Action Buttons & Description Card */
-html[data-ytmy-enabled="true"] ytd-watch-metadata #title h1 {
-  letter-spacing: -0.015em;
+/* Watch Page Title, Channel Name & Owner Info (fixes dark->light white channel name) */
+html[data-ytmy-enabled="true"] ytd-watch-metadata #title h1,
+html[data-ytmy-enabled="true"] ytd-watch-metadata #title yt-formatted-string,
+html[data-ytmy-enabled="true"] ytd-channel-name #text,
+html[data-ytmy-enabled="true"] ytd-channel-name #text a,
+html[data-ytmy-enabled="true"] ytd-video-owner-renderer ytd-channel-name a {
   color: var(--m3-on-surface) !important;
 }
 
-/* Subscribe Button -> M3 Filled Primary Pill */
+html[data-ytmy-enabled="true"] ytd-watch-metadata #title h1 {
+  letter-spacing: -0.015em;
+}
+
+html[data-ytmy-enabled="true"] #owner-sub-count.ytd-video-owner-renderer {
+  color: var(--m3-on-surface-variant) !important;
+}
+
+/* Generic Monochrome Filled Buttons (non-Subscribe) */
+html[data-ytmy-enabled="true"] .ytSpecButtonShapeNextMono.ytSpecButtonShapeNextFilled,
+html[data-ytmy-enabled="true"] .yt-spec-button-shape-next--mono.yt-spec-button-shape-next--filled {
+  background-color: var(--m3-inverse-surface) !important;
+  color: var(--m3-inverse-on-surface) !important;
+  border-radius: var(--m3-radius-pill) !important;
+}
+
+/* Subscribe Button -> M3 Filled Primary Pill (higher specificity over generic filled mono) */
+html[data-ytmy-enabled="true"] #subscribe-button .ytSpecButtonShapeNextFilled,
+html[data-ytmy-enabled="true"] ytd-subscribe-button-renderer .ytSpecButtonShapeNextMono.ytSpecButtonShapeNextFilled,
+html[data-ytmy-enabled="true"] ytd-subscribe-button-renderer .ytSpecButtonShapeNextFilled,
 html[data-ytmy-enabled="true"] #subscribe-button .yt-spec-button-shape-next--filled,
+html[data-ytmy-enabled="true"] ytd-subscribe-button-renderer .yt-spec-button-shape-next--mono.yt-spec-button-shape-next--filled,
 html[data-ytmy-enabled="true"] ytd-subscribe-button-renderer .yt-spec-button-shape-next--filled {
   background-color: var(--m3-primary) !important;
   color: var(--m3-on-primary) !important;
@@ -136,13 +168,24 @@ html[data-ytmy-enabled="true"] ytd-subscribe-button-renderer .yt-spec-button-sha
   font-weight: 600 !important;
 }
 
+html[data-ytmy-enabled="true"] #subscribe-button .ytSpecButtonShapeNextFilled *,
+html[data-ytmy-enabled="true"] ytd-subscribe-button-renderer .ytSpecButtonShapeNextFilled *,
+html[data-ytmy-enabled="true"] #subscribe-button .yt-spec-button-shape-next--filled *,
+html[data-ytmy-enabled="true"] ytd-subscribe-button-renderer .yt-spec-button-shape-next--filled * {
+  color: inherit !important;
+}
+
+html[data-ytmy-enabled="true"] #subscribe-button .ytSpecButtonShapeNextFilled:hover,
+html[data-ytmy-enabled="true"] ytd-subscribe-button-renderer .ytSpecButtonShapeNextFilled:hover,
 html[data-ytmy-enabled="true"] #subscribe-button .yt-spec-button-shape-next--filled:hover,
 html[data-ytmy-enabled="true"] ytd-subscribe-button-renderer .yt-spec-button-shape-next--filled:hover {
   filter: brightness(1.06);
   box-shadow: var(--m3-elev-1) !important;
 }
 
-/* Tonal Action Buttons (Like, Dislike, Share, Save, Clip) */
+/* Tonal Action Buttons (Create, Join, Like, Dislike, Share, Ask, Save, More) */
+html[data-ytmy-enabled="true"] .ytSpecButtonShapeNextTonal,
+html[data-ytmy-enabled="true"] .ytSpecButtonShapeNextMono.ytSpecButtonShapeNextTonal,
 html[data-ytmy-enabled="true"] .yt-spec-button-shape-next--tonal,
 html[data-ytmy-enabled="true"] .yt-spec-button-shape-next--mono.yt-spec-button-shape-next--tonal {
   background-color: var(--m3-surface-container-high) !important;
@@ -150,30 +193,54 @@ html[data-ytmy-enabled="true"] .yt-spec-button-shape-next--mono.yt-spec-button-s
   border-radius: var(--m3-radius-pill) !important;
 }
 
+html[data-ytmy-enabled="true"] .ytSpecButtonShapeNextTonal:hover,
 html[data-ytmy-enabled="true"] .yt-spec-button-shape-next--tonal:hover {
   background-color: var(--m3-secondary-container) !important;
   color: var(--m3-on-secondary-container) !important;
 }
 
-/* Outline & Text Buttons */
+/* Outline, Text & Icon-Only Monochrome Buttons (Comment actions, 3-dot menus, Sign-in) */
+html[data-ytmy-enabled="true"] .ytSpecButtonShapeNextMono.ytSpecButtonShapeNextOutline,
 html[data-ytmy-enabled="true"] .yt-spec-button-shape-next--mono.yt-spec-button-shape-next--outline {
   border-color: var(--m3-outline-variant) !important;
   color: var(--m3-on-surface) !important;
   border-radius: var(--m3-radius-pill) !important;
 }
 
-/* Segmented Like/Dislike Pill Preservation */
+html[data-ytmy-enabled="true"] .ytSpecButtonShapeNextMono.ytSpecButtonShapeNextText,
+html[data-ytmy-enabled="true"] .ytSpecButtonShapeNextMono.ytSpecButtonShapeNextIconButton,
+html[data-ytmy-enabled="true"] .yt-spec-button-shape-next--mono.yt-spec-button-shape-next--text,
+html[data-ytmy-enabled="true"] .yt-spec-button-shape-next--mono.yt-spec-button-shape-next--icon-button {
+  color: var(--m3-on-surface) !important;
+  border-radius: var(--m3-radius-pill) !important;
+}
+
+html[data-ytmy-enabled="true"] .ytSpecButtonShapeNextCallToAction,
+html[data-ytmy-enabled="true"] .yt-spec-button-shape-next--call-to-action {
+  color: var(--m3-primary) !important;
+  border-color: var(--m3-outline-variant) !important;
+}
+
+html[data-ytmy-enabled="true"] .ytSpecButtonShapeNextButtonTextContent,
+html[data-ytmy-enabled="true"] .ytSpecButtonShapeNextIcon {
+  color: inherit !important;
+}
+
+/* Segmented Like/Dislike Pill Preservation (2026 camelCase + legacy kebab-case) */
+html[data-ytmy-enabled="true"] .ytSpecButtonShapeNextSegmentedStart,
 html[data-ytmy-enabled="true"] .yt-spec-button-shape-next--segmented-start {
   border-radius: var(--m3-radius-pill) 0 0 var(--m3-radius-pill) !important;
 }
 
+html[data-ytmy-enabled="true"] .ytSpecButtonShapeNextSegmentedEnd,
 html[data-ytmy-enabled="true"] .yt-spec-button-shape-next--segmented-end {
   border-radius: 0 var(--m3-radius-pill) var(--m3-radius-pill) 0 !important;
 }
 
-/* Video Description Box -> M3 Surface Container Card */
+/* Video Description Box & Views/Date Info Line (fixes dark->light white views/date) */
 html[data-ytmy-enabled="true"] ytd-watch-metadata #description.ytd-watch-metadata {
   background-color: var(--m3-surface-container) !important;
+  color: var(--m3-on-surface) !important;
   border-radius: var(--m3-radius-lg) !important;
   border: 1px solid var(--m3-card-border) !important;
   padding: 14px 16px !important;
@@ -183,13 +250,44 @@ html[data-ytmy-enabled="true"] ytd-watch-metadata #description.ytd-watch-metadat
   background-color: var(--m3-surface-container-high) !important;
 }
 
-/* Comments Section, Input & Comment Cards */
+html[data-ytmy-enabled="true"] ytd-watch-info-text,
+html[data-ytmy-enabled="true"] ytd-watch-info-text #info-container,
+html[data-ytmy-enabled="true"] ytd-watch-info-text #view-count,
+html[data-ytmy-enabled="true"] ytd-watch-info-text #date-text,
+html[data-ytmy-enabled="true"] ytd-watch-info-text yt-animated-rolling-number,
+html[data-ytmy-enabled="true"] ytd-watch-info-text yt-formatted-string,
+html[data-ytmy-enabled="true"] ytd-watch-info-text #info span,
+html[data-ytmy-enabled="true"] ytd-text-inline-expander #expand,
+html[data-ytmy-enabled="true"] ytd-text-inline-expander #collapse {
+  color: var(--m3-on-surface) !important;
+}
+
+/* Comments Section, Author, Body & Inputs (fixes dark->light invisible white comments) */
 html[data-ytmy-enabled="true"] ytd-comments#comments {
   background-color: var(--m3-surface-container-low) !important;
+  color: var(--m3-on-surface) !important;
   border-radius: var(--m3-radius-xl) !important;
   padding: 18px 20px !important;
   margin-top: 16px !important;
   border: 1px solid var(--m3-card-border) !important;
+}
+
+html[data-ytmy-enabled="true"] ytd-comments-header-renderer #count,
+html[data-ytmy-enabled="true"] ytd-comments-header-renderer #icon-label,
+html[data-ytmy-enabled="true"] ytd-comment-view-model #author-text,
+html[data-ytmy-enabled="true"] ytd-comment-view-model #author-text span,
+html[data-ytmy-enabled="true"] ytd-comment-view-model #content-text,
+html[data-ytmy-enabled="true"] ytd-comment-view-model #content-text .ytAttributedStringHost,
+html[data-ytmy-enabled="true"] ytd-comment-renderer #author-text,
+html[data-ytmy-enabled="true"] ytd-comment-renderer #content-text {
+  color: var(--m3-on-surface) !important;
+}
+
+html[data-ytmy-enabled="true"] ytd-comment-view-model #published-time-text a,
+html[data-ytmy-enabled="true"] ytd-comment-view-model #vote-count-middle,
+html[data-ytmy-enabled="true"] ytd-comment-view-model .more-button,
+html[data-ytmy-enabled="true"] ytd-comment-view-model .less-button {
+  color: var(--m3-on-surface-variant) !important;
 }
 
 html[data-ytmy-enabled="true"] #contenteditable-root.yt-formatted-string {
@@ -243,6 +341,7 @@ html[data-ytmy-enabled="true"] tp-yt-paper-item:hover {
 
 /* Links & Hashtags Accented with Monet Primary */
 html[data-ytmy-enabled="true"] a.yt-core-attributed-string__link--call-to-action-color,
+html[data-ytmy-enabled="true"] a.ytAttributedStringLinkCallToActionColor,
 html[data-ytmy-enabled="true"] #super-title a.yt-simple-endpoint {
   color: var(--m3-primary) !important;
 }

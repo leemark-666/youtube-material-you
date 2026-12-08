@@ -13,7 +13,7 @@
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-6750A4?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-B35C1E?style=for-the-badge)
 
-[简体中文](README.md) | **English**
+[简体中文](README.md) | **English** | [Changelog](CHANGELOG.md)
 
 </div>
 

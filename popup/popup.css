@@ -32,6 +32,7 @@ body {
   font-size: 13px;
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 300ms var(--m3-ease), color 300ms var(--m3-ease);
 }
 
 .app {
@@ -66,6 +67,7 @@ body {
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  transition: background-color 300ms var(--m3-ease), color 300ms var(--m3-ease);
 }
 
 .brand-text h1 {
@@ -115,6 +117,7 @@ body {
   border-radius: 22px;
   background-color: var(--m3-primary-container);
   color: var(--m3-on-primary-container);
+  transition: background-color 300ms var(--m3-ease), color 300ms var(--m3-ease);
 }
 
 .hero-card .row-desc {
@@ -140,6 +143,7 @@ body {
   border-radius: 20px;
   padding: 12px 14px;
   border: 1px solid var(--m3-card-border, rgba(128, 128, 128, 0.12));
+  transition: background-color 300ms var(--m3-ease), border-color 300ms var(--m3-ease);
 }
 
 .card-header {

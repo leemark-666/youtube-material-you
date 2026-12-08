@@ -17,9 +17,15 @@ html[data-ytmy-enabled="true"] #frosted-glass.without-chipbar.ytd-app {
   backdrop-filter: none !important;
 }
 
-/* YouTube Wordmark Logo -> instant 0ms contrast sync (preserves red play badge) */
+/* YouTube Wordmark Logo & Masthead Action Icons -> instant contrast sync (preserves red play badge) */
 html[data-ytmy-enabled="true"] ytd-topbar-logo-renderer,
-html[data-ytmy-enabled="true"] ytd-topbar-logo-renderer #country-code {
+html[data-ytmy-enabled="true"] ytd-topbar-logo-renderer #country-code,
+html[data-ytmy-enabled="true"] ytd-masthead .yt-icons-ext,
+html[data-ytmy-enabled="true"] ytd-masthead yt-icon-button,
+html[data-ytmy-enabled="true"] ytd-masthead yt-icon,
+html[data-ytmy-enabled="true"] ytd-masthead ytd-topbar-menu-button-renderer,
+html[data-ytmy-enabled="true"] ytd-masthead ytd-notification-topbar-button-renderer,
+html[data-ytmy-enabled="true"] ytd-masthead #buttons button {
   color: var(--m3-on-surface) !important;
 }
 

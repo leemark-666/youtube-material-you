@@ -22,8 +22,21 @@ html[data-ytmy-enabled="true"] ytd-miniplayer,
 html[data-ytmy-enabled="true"] ytd-live-chat-frame,
 html[data-ytmy-enabled="true"] tp-yt-app-drawer,
 html[data-ytmy-enabled="true"] yt-chip-cloud-renderer,
+html[data-ytmy-enabled="true"] ytd-watch-metadata,
+html[data-ytmy-enabled="true"] ytd-comments,
+html[data-ytmy-enabled="true"] ytd-watch-next-secondary-results-renderer,
 html[data-ytmy-enabled="true"] [darker-dark-theme] {
-  /* Bridge M3 Tonal Tokens -> YouTube Core Spec Variables (0ms CSS cascade) */
+  /* Bridge M3 Tonal Tokens -> YouTube Core Spec & 2026 Sys-Color Variables (0ms CSS cascade) */
+  --yt-sys-color-baseline--base-background: var(--m3-surface) !important;
+  --yt-sys-color-baseline--raised-background: var(--m3-surface-container-low) !important;
+  --yt-sys-color-baseline--menu-background: var(--m3-surface-container-high) !important;
+  --yt-sys-color-baseline--text-primary: var(--m3-on-surface) !important;
+  --yt-sys-color-baseline--text-secondary: var(--m3-on-surface-variant) !important;
+  --yt-sys-color-baseline--text-disabled: var(--m3-outline) !important;
+  --yt-sys-color-baseline--call-to-action: var(--m3-primary) !important;
+  --yt-sys-color-baseline--additive-background: var(--m3-surface-container-high) !important;
+  --yt-sys-color-baseline--outline: var(--m3-outline-variant) !important;
+
   --yt-spec-base-background: var(--m3-surface) !important;
   --yt-spec-raised-background: var(--m3-surface-container-low) !important;
   --yt-spec-menu-background: var(--m3-surface-container-high) !important;

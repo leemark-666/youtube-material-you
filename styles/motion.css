@@ -1,26 +1,67 @@
 /* ==========================================================================
-   YouTube Material You — Zero-Lag Theme Switch, Hue Glide & M3 Click Ripple
+   YouTube Material You — Unified 320ms Smooth Color Fade & M3 Click Ripple
    ========================================================================== */
 
 /*
- * Light <-> Dark switches are intentionally instantaneous (0ms) so YouTube flips
- * in exact frame lockstep with Windows / Chrome UI with zero split-brain lag.
- * Only Monet accent hue shifts (swatch click or new video) trigger a smooth glide.
+ * Unified 320ms Material 3 Emphasized color fade across visible layout shells,
+ * cards, buttons, chips, and key text elements.
+ * Strictly avoids universal `*` selectors and `.html5-video-player` so theme
+ * and Monet switches stay buttery smooth with zero main-thread freeze.
  */
-html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] body,
-html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] ytd-app,
-html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] ytd-masthead #background.ytd-masthead,
-html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] #guide-content.ytd-app,
-html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] ytd-mini-guide-renderer,
-html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] #ytd-player.ytd-watch-flexy {
+html[data-ytmy-enabled="true"],
+html[data-ytmy-enabled="true"] body,
+html[data-ytmy-enabled="true"] ytd-app,
+html[data-ytmy-enabled="true"] ytd-page-manager,
+html[data-ytmy-enabled="true"] ytd-masthead #background.ytd-masthead,
+html[data-ytmy-enabled="true"] #frosted-glass.with-chipbar.ytd-app,
+html[data-ytmy-enabled="true"] #frosted-glass.without-chipbar.ytd-app,
+html[data-ytmy-enabled="true"] #guide-content.ytd-app,
+html[data-ytmy-enabled="true"] ytd-guide-renderer,
+html[data-ytmy-enabled="true"] ytd-mini-guide-renderer,
+html[data-ytmy-enabled="true"] #contentContainer.tp-yt-app-drawer,
+html[data-ytmy-enabled="true"] ytd-guide-entry-renderer,
+html[data-ytmy-enabled="true"] ytd-feed-filter-chip-bar-renderer #chips-wrapper.ytd-feed-filter-chip-bar-renderer,
+html[data-ytmy-enabled="true"] .ytSearchboxComponentInputBox,
+html[data-ytmy-enabled="true"] .ytSearchboxComponentSearchButton,
+html[data-ytmy-enabled="true"] ytd-searchbox #container.ytd-searchbox,
+html[data-ytmy-enabled="true"] #search-icon-legacy.ytd-searchbox,
+html[data-ytmy-enabled="true"] #voice-search-button.ytd-masthead,
+html[data-ytmy-enabled="true"] yt-chip-cloud-chip-renderer,
+html[data-ytmy-enabled="true"] .ytChipShapeChip,
+html[data-ytmy-enabled="true"] ytd-rich-item-renderer #content.ytd-rich-item-renderer,
+html[data-ytmy-enabled="true"] ytd-grid-video-renderer,
+html[data-ytmy-enabled="true"] ytd-watch-next-secondary-results-renderer ytd-compact-video-renderer,
+html[data-ytmy-enabled="true"] ytd-watch-next-secondary-results-renderer yt-lockup-view-model,
+html[data-ytmy-enabled="true"] ytd-search ytd-video-renderer,
+html[data-ytmy-enabled="true"] ytd-playlist-video-renderer,
+html[data-ytmy-enabled="true"] ytd-watch-metadata #description.ytd-watch-metadata,
+html[data-ytmy-enabled="true"] ytd-comments#comments,
+html[data-ytmy-enabled="true"] ytd-comment-thread-renderer,
+html[data-ytmy-enabled="true"] #ytd-player.ytd-watch-flexy,
+html[data-ytmy-enabled="true"] .ytSpecButtonShapeNextHost,
+html[data-ytmy-enabled="true"] .yt-spec-button-shape-next,
+html[data-ytmy-enabled="true"] ytd-topbar-logo-renderer,
+html[data-ytmy-enabled="true"] ytd-topbar-logo-renderer #youtube-paths path,
+html[data-ytmy-enabled="true"] ytd-watch-metadata #title h1,
+html[data-ytmy-enabled="true"] ytd-channel-name #text,
+html[data-ytmy-enabled="true"] ytd-channel-name #text a,
+html[data-ytmy-enabled="true"] ytd-watch-info-text,
+html[data-ytmy-enabled="true"] .ytLockupMetadataViewModelTitle,
+html[data-ytmy-enabled="true"] ytd-comment-view-model #author-text,
+html[data-ytmy-enabled="true"] ytd-comment-view-model #content-text {
   transition:
-    background-color 240ms var(--m3-ease-emphasized),
-    box-shadow 240ms var(--m3-ease-emphasized);
+    background-color 320ms var(--m3-ease-emphasized),
+    color 320ms var(--m3-ease-emphasized),
+    fill 320ms var(--m3-ease-emphasized),
+    border-color 320ms var(--m3-ease-emphasized),
+    box-shadow 320ms var(--m3-ease-emphasized),
+    transform 160ms var(--m3-ease-emphasized);
 }
 
 /* Tactile Press Micro-Scale on Buttons & Chips */
 html[data-ytmy-enabled="true"] yt-chip-cloud-chip-renderer:active,
 html[data-ytmy-enabled="true"] .ytChipShapeChip:active,
+html[data-ytmy-enabled="true"] .ytSpecButtonShapeNextHost:active,
 html[data-ytmy-enabled="true"] .yt-spec-button-shape-next:active {
   transform: scale(0.97);
 }
@@ -61,12 +102,16 @@ html[data-ytmy-enabled="true"] .yt-spec-button-shape-next:active {
 
 /* Accessibility: Respect OS Reduced Motion Setting */
 @media (prefers-reduced-motion: reduce) {
-  html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] body,
-  html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] ytd-app,
-  html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] ytd-masthead #background.ytd-masthead,
-  html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] #guide-content.ytd-app,
-  html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] ytd-mini-guide-renderer,
-  html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] #ytd-player.ytd-watch-flexy,
+  html[data-ytmy-enabled="true"],
+  html[data-ytmy-enabled="true"] body,
+  html[data-ytmy-enabled="true"] ytd-app,
+  html[data-ytmy-enabled="true"] ytd-page-manager,
+  html[data-ytmy-enabled="true"] ytd-masthead #background.ytd-masthead,
+  html[data-ytmy-enabled="true"] #guide-content.ytd-app,
+  html[data-ytmy-enabled="true"] ytd-mini-guide-renderer,
+  html[data-ytmy-enabled="true"] #ytd-player.ytd-watch-flexy,
+  html[data-ytmy-enabled="true"] .ytSpecButtonShapeNextHost,
+  html[data-ytmy-enabled="true"] .yt-spec-button-shape-next,
   .ytmy-ripple-wave {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;

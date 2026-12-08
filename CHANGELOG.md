@@ -1,0 +1,36 @@
+# 更新日志 / Changelog
+
+本项目记录所有公开版本的架构升级、功能新增与缺陷修复。
+
+---
+
+## [v1.0.0] 正式版（Official Release）— 2026-12-09
+
+### ✨ 新增与架构升级
+- **0ms 双色板纯 CSS 系统深浅色同步**：`monet.js` / `content.js` / `popup.js` 升级为双色板架构，一次性向页面与弹窗同时注入浅色与 `@media (prefers-color-scheme: dark)` 深色两套色板，切换 Windows / macOS 深浅色时无需等待 JS 或刷新页面，与 Chrome 框架同帧触发。
+- **全页统一 320ms 渐进变色过渡**：在顶栏、侧边栏、视频卡片、按钮、评论区、核心标题与播放器环境光晕上启用一致的 `320ms cubic-bezier(0.2, 0, 0, 1)` M3 强调缓动渐变（严格排除全页 `*` 通配与视频播放器内部节点，做到丝滑变色且零卡顿）。
+- **播放页封面提前预取**：监听 `yt-navigate-start` 事件，在点击视频后、播放页尚未渲染完前即提前拉取 2 KB 封面并计算莫奈主色。
+
+### 🔧 缺陷修复
+- **彻底修复深色模式切到浅色时局部文字变白看不清的问题**：
+  - 完整适配 YouTube 2026 新版驼峰式类名（`.ytSpecButtonShapeNextTonal` / `.ytSpecButtonShapeNextFilled` / `.ytSpecButtonShapeNextMono` / `.ytLockupMetadataViewModelTitle` / `.ytAttributedStringHost` 等），同时保留旧版短横线类名兼容；
+  - 新增 `--yt-sys-color-baseline--*` 系统色变量映射，并同步切换 `ytd-masthead` 的 `.dark` 类名与 `[dark]` 属性；
+  - 显式修复评论用户名与正文（`ytd-comment-view-model`）、右侧推荐视频标题、频道名（`ytd-channel-name`）、视频观看次数与日期（`ytd-watch-info-text`）、顶栏「+ 创建」与铃铛按钮、订阅与点赞/分享/加入按钮在暗切浅后的文字/图标颜色。
+- **修复浅色模式下播放器齿轮设置菜单发白问题**：引入高对比度莫奈暗色遮罩 `--m3-player-scrim-rgb`，确保白色播放器菜单文字在浅/深色下均保持 > 18:1 对比度。
+- **修复分类条左右渐变遮罩色差**：覆盖 `#left-arrow::after` 与 `#right-arrow::before`，消除深/浅色切换时的生硬黑/白方块。
+- **修复水波纹事件监听清理与重载报错**：完善 `ripple.js` 定时释放与禁用按钮过滤；`content.js` 增加扩展重载上下文检测，避免控制台出现 `Extension context invalidated` 报错。
+
+### ⚡ 性能优化
+- **精准收缩主题变量作用域**：移除 `tokens.css` 中匹配全页数千节点的宽泛 `[dark]` 后代选择器，改为精准命中 YouTube 主题边界容器。
+- **背景标签页零轮询开销**：仅在标签页可见时运行轻量路由兜底检查，后台零 CPU 占用。
+
+---
+
+## [v1.0.0-beta] 公开测试版（Public Beta）— 2026-12-08
+
+### ✨ 首次公开测试发布
+- **莫奈（Monet）OKLCH 动态取色引擎**：播放页自动提取当前视频封面主色生成完整 Material 3 深/浅色色阶（内置 WCAG ≥ 4.5:1 对比度兜底），首页支持 6 套 Pixel 预设与自定义取色器。
+- **Android 14–16 原生视觉重塑**：毛玻璃顶栏、胶囊搜索框、M3 Navigation Rail / Drawer 胶囊高亮、大圆角视频卡片、圆角播放器 + 莫奈环境光晕、评论区与菜单分层容器。
+- **深浅色联动与 AMOLED 纯黑**：支持「跟随系统 / YouTube / 浅色 / 深色」4 档切换与 AMOLED 纯黑背景。
+- **原生交互与可选轻净化**：非侵入式全局 Material 3 点击水波纹（Ripple）、标准 / 超圆润两档圆角、可选隐藏 Shorts 与首页推广横幅（默认关闭）。
+- **零构建 Manifest V3**：纯原生 JS + 模块化 CSS，零第三方依赖、零遥测与数据上传，配套独立自测页 `tests/verify.html`。

@@ -35,7 +35,6 @@
   let pendingRaf = 0;
   let pendingRender = null;
   let cacheSaveTimer = 0;
-  let hueShiftTimer = 0;
 
   function isExtensionAlive() {
     try {
@@ -121,21 +120,7 @@
     state.lastStyleSig = '';
   }
 
-  // Smooth Monet accent glide ONLY on hue changes (never on Light <-> Dark flips)
-  function triggerHueShift() {
-    if (!state.hydrated) return;
-    const root = document.documentElement;
-    root.setAttribute('data-ytmy-hue-shift', 'true');
-    if (hueShiftTimer) {
-      window.clearTimeout(hueShiftTimer);
-    }
-    hueShiftTimer = window.setTimeout(() => {
-      root.removeAttribute('data-ytmy-hue-shift');
-      hueShiftTimer = 0;
-    }, 260);
-  }
-
-  // Align <html dark> & <ytd-masthead dark> cleanly for non-CSS YouTube JS/SVG edge cases
+  // Align <html dark> & <ytd-masthead dark/.dark> cleanly for non-CSS YouTube JS/SVG edge cases
   function syncNativeDarkAttribute(targetDark, restoreNative = false) {
     const root = document.documentElement;
     const shouldBeDark = restoreNative ? state.nativeYoutubeDark : Boolean(targetDark);
@@ -153,6 +138,7 @@
       } else if (masthead.hasAttribute('dark')) {
         masthead.removeAttribute('dark');
       }
+      masthead.classList.toggle('dark', shouldBeDark);
     }
 
     if (darkObserver) {
@@ -172,7 +158,6 @@
         root.removeAttribute('data-ytmy-glow');
         root.removeAttribute('data-ytmy-hide-shorts');
         root.removeAttribute('data-ytmy-hide-promos');
-        root.removeAttribute('data-ytmy-hue-shift');
         removeLiveStyleEl();
         syncNativeDarkAttribute(state.nativeYoutubeDark, true);
         RIPPLE.setEnabled(false);
@@ -209,7 +194,7 @@
     }
   }
 
-  function commitPaletteNow(seedHex, overrideGlowRgb = null, animateHue = false) {
+  function commitPaletteNow(seedHex, overrideGlowRgb = null) {
     if (!state.settings.enabled) {
       applyDomAttributes();
       return;
@@ -217,15 +202,11 @@
 
     const mode = state.settings.themeMode || 'system';
     const normalizedSeed = MONET.normalizeHex(seedHex, state.settings.seedColor);
-    const seedChanged = normalizedSeed !== state.activeSeedHex;
     const styleSig = `${mode}|${state.settings.amoledDark ? 1 : 0}|${normalizedSeed}|${overrideGlowRgb || ''}`;
     state.activeSeedHex = normalizedSeed;
 
     // Only rewrite <style> when mode/amoled/seed actually changes — NEVER on OS light/dark flip!
     if (styleSig !== state.lastStyleSig) {
-      if (animateHue && seedChanged) {
-        triggerHueShift();
-      }
       const built = MONET.buildDualPaletteCss(normalizedSeed, {
         mode,
         amoled: state.settings.amoledDark,
@@ -243,7 +224,6 @@
 
   function schedulePalette(seedHex, overrideGlowRgb = null, options = {}) {
     const immediate = Boolean(options.immediate);
-    const animateHue = Boolean(options.animateHue);
 
     if (immediate) {
       if (pendingRaf) {
@@ -251,11 +231,11 @@
         pendingRaf = 0;
       }
       pendingRender = null;
-      commitPaletteNow(seedHex, overrideGlowRgb, animateHue);
+      commitPaletteNow(seedHex, overrideGlowRgb);
       return;
     }
 
-    pendingRender = { seedHex, overrideGlowRgb, animateHue };
+    pendingRender = { seedHex, overrideGlowRgb };
     if (pendingRaf) return;
 
     pendingRaf = window.requestAnimationFrame(() => {
@@ -263,7 +243,7 @@
       const job = pendingRender;
       pendingRender = null;
       if (job) {
-        commitPaletteNow(job.seedHex, job.overrideGlowRgb, job.animateHue);
+        commitPaletteNow(job.seedHex, job.overrideGlowRgb);
       }
     });
   }

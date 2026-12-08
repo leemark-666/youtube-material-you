@@ -3,6 +3,7 @@
 
   const TARGET_SELECTOR = [
     'button',
+    '.ytSpecButtonShapeNextHost',
     'yt-button-shape a',
     'yt-chip-cloud-chip-renderer',
     'ytd-guide-entry-renderer a#endpoint',
