@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Material You</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M8 5.14v14l11-7-11-7z" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>YouTube Material You</h1>
+          <p id="liveStatusText">Android 14–16 原生质感</p>
+        </div>
+      </div>
+      <span class="live-chip" id="liveColorChip" title="当前生效莫奈种子色">
+        <span class="live-dot" id="liveColorDot"></span>
+        <span id="liveColorLabel">#4285F4</span>
+      </span>
+    </header>
+
+    <!-- Master Enable Hero Card -->
+    <section class="hero-card">
+      <div class="row-text">
+        <span class="row-title">启用 Material You 美化</span>
+        <span class="row-desc">即时生效，关闭后完整还原原生界面</span>
+      </div>
+      <label class="m3-switch" aria-label="启用 Material You 美化">
+        <input type="checkbox" id="enabledToggle" />
+        <span class="m3-track"><span class="m3-thumb"></span></span>
+      </label>
+    </section>
+
+    <main id="controlsContainer" class="sections">
+      <!-- Monet Color Section -->
+      <section class="card">
+        <div class="card-header">莫奈动态取色（Monet）</div>
+
+        <div class="setting-row">
+          <div class="row-text">
+            <span class="row-title">播放页随视频封面变色</span>
+            <span class="row-desc">切换视频自动提取主色，首页使用下方种子色</span>
+          </div>
+          <label class="m3-switch" aria-label="播放页随视频封面变色">
+            <input type="checkbox" id="dynamicColorToggle" />
+            <span class="m3-track"><span class="m3-thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="palette-block">
+          <div class="palette-label-row">
+            <span class="row-title">Pixel 预设与自定义种子色</span>
+            <span class="seed-hex-tag" id="seedHexText">#4285F4</span>
+          </div>
+          <div class="swatch-grid" id="swatchGrid" role="radiogroup" aria-label="莫奈主题种子色"></div>
+        </div>
+      </section>
+
+      <!-- Appearance & Motion Section -->
+      <section class="card">
+        <div class="card-header">外观与原生动效</div>
+
+        <div class="theme-mode-block">
+          <div class="row-text">
+            <span class="row-title">深浅色模式（实时无刷新）</span>
+            <span class="row-desc">系统切换深浅色时，整页与弹窗同步平滑变色</span>
+          </div>
+          <div class="segmented segmented-full" role="radiogroup" aria-label="深浅色模式">
+            <button type="button" class="seg-btn theme-mode-btn" data-theme-mode="system">跟随系统</button>
+            <button type="button" class="seg-btn theme-mode-btn" data-theme-mode="youtube">YouTube</button>
+            <button type="button" class="seg-btn theme-mode-btn" data-theme-mode="light">浅色</button>
+            <button type="button" class="seg-btn theme-mode-btn" data-theme-mode="dark">深色</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="setting-row">
+          <div class="row-text">
+            <span class="row-title">AMOLED 纯黑背景</span>
+            <span class="row-desc">深色模式下启用纯黑底层表面</span>
+          </div>
+          <label class="m3-switch" aria-label="AMOLED 纯黑背景">
+            <input type="checkbox" id="amoledDarkToggle" />
+            <span class="m3-track"><span class="m3-thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="segment-block">
+          <span class="row-title">圆角风格</span>
+          <div class="segmented" role="radiogroup" aria-label="圆角风格">
+            <button type="button" class="seg-btn roundness-btn" data-roundness="standard">标准 M3</button>
+            <button type="button" class="seg-btn roundness-btn" data-roundness="expressive">超圆润</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="setting-row">
+          <div class="row-text">
+            <span class="row-title">Material 3 点击水波纹</span>
+            <span class="row-desc">按钮、导航项与卡片点击时扩散原生波纹</span>
+          </div>
+          <label class="m3-switch" aria-label="Material 3 点击水波纹">
+            <input type="checkbox" id="rippleToggle" />
+            <span class="m3-track"><span class="m3-thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="setting-row">
+          <div class="row-text">
+            <span class="row-title">播放器莫奈环境光晕</span>
+            <span class="row-desc">围绕视频播放器投射柔和主题色光晕</span>
+          </div>
+          <label class="m3-switch" aria-label="播放器莫奈环境光晕">
+            <input type="checkbox" id="ambientGlowToggle" />
+            <span class="m3-track"><span class="m3-thumb"></span></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Optional Declutter Section -->
+      <section class="card">
+        <div class="card-header">可选轻净化（默认关闭）</div>
+
+        <div class="setting-row">
+          <div class="row-text">
+            <span class="row-title">隐藏 Shorts 货架与入口</span>
+            <span class="row-desc">清爽浏览长视频，不影响直接访问链接</span>
+          </div>
+          <label class="m3-switch" aria-label="隐藏 Shorts 货架与入口">
+            <input type="checkbox" id="hideShortsToggle" />
+            <span class="m3-track"><span class="m3-thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="setting-row">
+          <div class="row-text">
+            <span class="row-title">隐藏首页推广横幅</span>
+            <span class="row-desc">过滤页面顶部/底部促销提示条</span>
+          </div>
+          <label class="m3-switch" aria-label="隐藏首页推广横幅">
+            <input type="checkbox" id="hidePromosToggle" />
+            <span class="m3-track"><span class="m3-thumb"></span></span>
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="version-tag">v1.0.0 Beta · 零数据上传</span>
+      <button type="button" id="resetBtn" class="tonal-btn">恢复默认</button>
+    </footer>
+  </div>
+
+  <script src="../js/defaults.js"></script>
+  <script src="../js/monet.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

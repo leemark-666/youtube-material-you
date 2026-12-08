@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-ytmy-enabled="true">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Material You — 自动测试与交互沙盒</title>
+  <link rel="stylesheet" href="../styles/motion.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px;
+      font-family: "Google Sans", "Roboto", "Segoe UI Variable", "Microsoft YaHei UI", sans-serif;
+      background: var(--m3-surface, #f8f9fe);
+      color: var(--m3-on-surface, #1b1c20);
+      transition: background-color 420ms cubic-bezier(0.2, 0, 0, 1), color 240ms;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    .banner {
+      padding: 20px 24px;
+      border-radius: 24px;
+      background: var(--m3-primary-container);
+      color: var(--m3-on-primary-container);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .banner h1 { margin: 0; font-size: 20px; }
+    .pill {
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 13px;
+      background: var(--m3-primary);
+      color: var(--m3-on-primary);
+    }
+    .card {
+      background: var(--m3-surface-container-low);
+      border: 1px solid var(--m3-outline-variant);
+      border-radius: 20px;
+      padding: 18px 20px;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .m3-btn {
+      border: none;
+      border-radius: 9999px;
+      padding: 10px 18px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--m3-secondary-container);
+      color: var(--m3-on-secondary-container);
+    }
+    .m3-btn.primary {
+      background: var(--m3-primary);
+      color: var(--m3-on-primary);
+    }
+    .token-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .token-chip {
+      padding: 12px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(128, 128, 128, 0.2);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 12px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--m3-outline-variant); }
+    .pass { color: #1b8a3e; font-weight: 700; }
+    .fail { color: #c62828; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="banner">
+      <div>
+        <h1>YouTube Material You — 莫奈色板与水波纹自测页</h1>
+        <div id="summaryLine">正在运行 30 组 WCAG 对比度与色板断言…</div>
+      </div>
+      <span id="statusBadge" class="pill">RUNNING</span>
+    </header>
+
+    <section class="card">
+      <strong>实时交互沙盒（点击按钮测试原生 M3 Ripple 水波纹与莫奈切色）</strong>
+      <div class="controls" style="margin-top: 12px;" id="demoControls"></div>
+      <div class="token-grid" id="tokenPreview"></div>
+    </section>
+
+    <section class="card">
+      <strong>自动化断言结果（6 个 Pixel 预设 + 4 个极端边界色 × Light / Dark / AMOLED）</strong>
+      <table>
+        <thead>
+          <tr>
+            <th>种子色</th>
+            <th>模式</th>
+            <th>Primary / OnPrimary</th>
+            <th>PrimaryContainer</th>
+            <th>Surface / OnSurface</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBody"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="../js/defaults.js"></script>
+  <script src="../js/monet.js"></script>
+  <script src="../js/ripple.js"></script>
+  <script>
+    (() => {
+      const MONET = globalThis.YTMY_MONET;
+      const PRESETS = globalThis.YTMY_PRESETS;
+      const RIPPLE = globalThis.YTMY_RIPPLE;
+      RIPPLE.setEnabled(true);
+
+      let activeSeed = '#4285F4';
+      let activeMode = 'dark'; // 'light' | 'dark' | 'amoled'
+
+      function applyPreview() {
+        const theme = MONET.generateTheme(activeSeed, {
+          dark: activeMode !== 'light',
+          amoled: activeMode === 'amoled'
+        });
+        for (const [k, v] of Object.entries(theme.cssVars)) {
+          document.documentElement.style.setProperty(k, v);
+        }
+
+        const preview = document.getElementById('tokenPreview');
+        const pairs = [
+          ['Primary', theme.cssVars['--m3-primary'], theme.cssVars['--m3-on-primary']],
+          ['Primary Container', theme.cssVars['--m3-primary-container'], theme.cssVars['--m3-on-primary-container']],
+          ['Secondary Container', theme.cssVars['--m3-secondary-container'], theme.cssVars['--m3-on-secondary-container']],
+          ['Surface Low', theme.cssVars['--m3-surface-container-low'], theme.cssVars['--m3-on-surface']],
+          ['Surface High', theme.cssVars['--m3-surface-container-high'], theme.cssVars['--m3-on-surface']]
+        ];
+        preview.innerHTML = pairs.map(([label, bg, fg]) =>
+          `<div class="token-chip ytmy-ripple-target" style="background:${bg};color:${fg}">${label}<br/>${bg}</div>`
+        ).join('');
+      }
+
+      // Build interactive buttons
+      const controls = document.getElementById('demoControls');
+      for (const p of PRESETS) {
+        const b = document.createElement('button');
+        b.className = 'm3-btn ytmy-ripple-target';
+        b.textContent = p.name;
+        b.addEventListener('click', () => { activeSeed = p.hex; applyPreview(); });
+        controls.appendChild(b);
+      }
+      for (const [id, label] of [['light', '浅色 Light'], ['dark', '深色 M3 Dark'], ['amoled', 'AMOLED 纯黑']]) {
+        const b = document.createElement('button');
+        b.className = 'm3-btn primary ytmy-ripple-target';
+        b.textContent = label;
+        b.addEventListener('click', () => { activeMode = id; applyPreview(); });
+        controls.appendChild(b);
+      }
+
+      // Run Automated Assertions
+      const seeds = [
+        ...PRESETS.map((p) => ({ name: p.name, hex: p.hex })),
+        { name: '极端纯黑', hex: '#000000' },
+        { name: '极端纯白', hex: '#ffffff' },
+        { name: '极端荧光绿', hex: '#00ff00' },
+        { name: '极端亮黄', hex: '#ffe600' }
+      ];
+      const modes = [
+        { label: 'Light', dark: false, amoled: false },
+        { label: 'Dark', dark: true, amoled: false },
+        { label: 'AMOLED', dark: true, amoled: true }
+      ];
+
+      const tbody = document.getElementById('resultsBody');
+      let passed = 0;
+      let total = 0;
+
+      for (const s of seeds) {
+        for (const m of modes) {
+          total++;
+          const res = MONET.generateTheme(s.hex, { dark: m.dark, amoled: m.amoled });
+          const valuesOk = Object.values(res.cssVars).every((v) => typeof v === 'string' && !v.includes('NaN'));
+          const cPrimary = MONET.contrastRatio(res.tokens.onPrimary, res.tokens.primary);
+          const cContainer = MONET.contrastRatio(res.tokens.onPrimaryContainer, res.tokens.primaryContainer);
+          const cSurface = MONET.contrastRatio(res.tokens.onSurface, res.tokens.surface);
+          const cVariant = MONET.contrastRatio(res.tokens.onSurfaceVariant, res.tokens.surfaceContainer);
+          const ok = valuesOk && cPrimary >= 4.5 && cContainer >= 4.5 && cSurface >= 7.0 && cVariant >= 4.5;
+          if (ok) passed++;
+
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${s.name} (<code>${s.hex}</code>)</td>
+            <td>${m.label}</td>
+            <td>${cPrimary.toFixed(2)}:1</td>
+            <td>${cContainer.toFixed(2)}:1</td>
+            <td>${cSurface.toFixed(2)}:1</td>
+            <td class="${ok ? 'pass' : 'fail'}">${ok ? 'PASS' : 'FAIL'}</td>
+          `;
+          tbody.appendChild(tr);
+        }
+      }
+
+      const allPass = passed === total;
+      document.getElementById('summaryLine').textContent =
+        `自动断言完成：${passed} / ${total} 项通过（所有色板均无 NaN 且满足 WCAG AA/AAA 对比度）`;
+      const badge = document.getElementById('statusBadge');
+      badge.textContent = allPass ? 'ALL PASS' : 'FAILED';
+      document.documentElement.dataset.testResult = allPass ? 'PASS' : 'FAIL';
+
+      applyPreview();
+    })();
+  </script>
+</body>
+</html>

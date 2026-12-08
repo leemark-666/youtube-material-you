@@ -1,0 +1,24 @@
+/* ==========================================================================
+   YouTube Material You — Optional Declutter Switches (OFF by default)
+   ========================================================================== */
+
+/* Hide Shorts Shelves, Tabs & Sidebar Entries when enabled */
+html[data-ytmy-enabled="true"][data-ytmy-hide-shorts="true"] ytd-reel-shelf-renderer,
+html[data-ytmy-enabled="true"][data-ytmy-hide-shorts="true"] ytd-rich-shelf-renderer[is-shorts],
+html[data-ytmy-enabled="true"][data-ytmy-hide-shorts="true"] grid-shelf-view-model:has(a[href^="/shorts/"]),
+html[data-ytmy-enabled="true"][data-ytmy-hide-shorts="true"] ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html[data-ytmy-enabled="true"][data-ytmy-hide-shorts="true"] ytd-mini-guide-entry-renderer:has(a[title="Shorts"]),
+html[data-ytmy-enabled="true"][data-ytmy-hide-shorts="true"] ytd-guide-entry-renderer:has(a[href^="/shorts"]),
+html[data-ytmy-enabled="true"][data-ytmy-hide-shorts="true"] ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]) {
+  display: none !important;
+}
+
+/* Hide Homepage Promo Banners & Mealbars when enabled */
+html[data-ytmy-enabled="true"][data-ytmy-hide-promos="true"] ytd-banner-promo-renderer,
+html[data-ytmy-enabled="true"][data-ytmy-hide-promos="true"] ytd-statement-banner-renderer,
+html[data-ytmy-enabled="true"][data-ytmy-hide-promos="true"] ytd-mealbar-promo-renderer,
+html[data-ytmy-enabled="true"][data-ytmy-hide-promos="true"] ytd-brand-video-shelf-renderer,
+html[data-ytmy-enabled="true"][data-ytmy-hide-promos="true"] ytd-primetime-promo-renderer,
+html[data-ytmy-enabled="true"][data-ytmy-hide-promos="true"] #masthead-ad {
+  display: none !important;
+}

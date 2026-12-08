@@ -1,0 +1,156 @@
+/* ==========================================================================
+   YouTube Material You — Masthead, Search Pill & M3 Navigation Rail / Drawer
+   ========================================================================== */
+
+/* Translucent M3 Top App Bar (Masthead — single lightweight blur layer) */
+html[data-ytmy-enabled="true"] ytd-masthead #background.ytd-masthead,
+html[data-ytmy-enabled="true"] #masthead-container.ytd-app ytd-masthead {
+  background-color: rgba(var(--m3-surface-rgb), 0.90) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid rgba(var(--m3-on-surface-rgb), 0.06) !important;
+}
+
+html[data-ytmy-enabled="true"] #frosted-glass.with-chipbar.ytd-app,
+html[data-ytmy-enabled="true"] #frosted-glass.without-chipbar.ytd-app {
+  background: rgba(var(--m3-surface-rgb), 0.94) !important;
+  backdrop-filter: none !important;
+}
+
+/* M3 Pill Search Bar (Modern yt-searchbox + Classic ytd-searchbox) */
+html[data-ytmy-enabled="true"] .ytSearchboxComponentInputBox,
+html[data-ytmy-enabled="true"] ytd-searchbox #container.ytd-searchbox {
+  background-color: var(--m3-surface-container-high) !important;
+  border: 1.5px solid transparent !important;
+  border-radius: var(--m3-radius-pill) 0 0 var(--m3-radius-pill) !important;
+  box-shadow: none !important;
+  padding-left: 18px !important;
+}
+
+html[data-ytmy-enabled="true"] .ytSearchboxComponentInputBoxHasFocus,
+html[data-ytmy-enabled="true"] ytd-searchbox[has-focus] #container.ytd-searchbox {
+  background-color: var(--m3-surface-container-highest) !important;
+  border-color: var(--m3-primary) !important;
+  box-shadow: 0 0 0 3px var(--m3-primary-tint-14) !important;
+}
+
+html[data-ytmy-enabled="true"] .ytSearchboxComponentSearchButton,
+html[data-ytmy-enabled="true"] #search-icon-legacy.ytd-searchbox {
+  background-color: var(--m3-surface-container-highest) !important;
+  border: 1.5px solid transparent !important;
+  border-left: 1px solid var(--m3-outline-variant) !important;
+  border-radius: 0 var(--m3-radius-pill) var(--m3-radius-pill) 0 !important;
+  color: var(--m3-on-surface) !important;
+}
+
+html[data-ytmy-enabled="true"] .ytSearchboxComponentSearchButton:hover,
+html[data-ytmy-enabled="true"] #search-icon-legacy.ytd-searchbox:hover {
+  background-color: var(--m3-secondary-container) !important;
+  color: var(--m3-on-secondary-container) !important;
+}
+
+/* Voice Search Button Pill */
+html[data-ytmy-enabled="true"] #voice-search-button.ytd-masthead {
+  background-color: var(--m3-surface-container-high) !important;
+  border-radius: var(--m3-radius-pill) !important;
+  margin-left: 10px !important;
+}
+
+html[data-ytmy-enabled="true"] #voice-search-button.ytd-masthead:hover {
+  background-color: var(--m3-secondary-container) !important;
+}
+
+/* Search Suggestions Dropdown (M3 Elevated Card) */
+html[data-ytmy-enabled="true"] .ytSearchboxComponentSuggestionsContainer,
+html[data-ytmy-enabled="true"] .sbdd_b,
+html[data-ytmy-enabled="true"] .sbsb_a {
+  background-color: var(--m3-surface-container-high) !important;
+  border: 1px solid var(--m3-outline-variant) !important;
+  border-radius: var(--m3-radius-lg) !important;
+  box-shadow: var(--m3-elev-3) !important;
+  overflow: hidden !important;
+  margin-top: 8px !important;
+}
+
+html[data-ytmy-enabled="true"] .ytSuggestionComponentSuggestion:hover,
+html[data-ytmy-enabled="true"] .sbsb_d {
+  background-color: var(--m3-secondary-container) !important;
+  color: var(--m3-on-secondary-container) !important;
+}
+
+/* M3 Navigation Drawer (Expanded Left Guide) */
+html[data-ytmy-enabled="true"] #guide-content.ytd-app,
+html[data-ytmy-enabled="true"] ytd-guide-renderer {
+  background-color: var(--m3-surface-container-low) !important;
+  border-right: 1px solid rgba(var(--m3-on-surface-rgb), 0.05) !important;
+}
+
+html[data-ytmy-enabled="true"] ytd-guide-entry-renderer {
+  margin: 2px 10px !important;
+  border-radius: var(--m3-radius-pill) !important;
+  overflow: hidden !important;
+  width: calc(100% - 20px) !important;
+}
+
+html[data-ytmy-enabled="true"] ytd-guide-entry-renderer #endpoint.yt-simple-endpoint.ytd-guide-entry-renderer {
+  border-radius: var(--m3-radius-pill) !important;
+  min-height: 44px !important;
+}
+
+html[data-ytmy-enabled="true"] ytd-guide-entry-renderer:hover {
+  background-color: var(--m3-state-hover) !important;
+}
+
+html[data-ytmy-enabled="true"] ytd-guide-entry-renderer[active] {
+  background-color: var(--m3-secondary-container) !important;
+}
+
+html[data-ytmy-enabled="true"] ytd-guide-entry-renderer[active] .title.ytd-guide-entry-renderer,
+html[data-ytmy-enabled="true"] ytd-guide-entry-renderer[active] yt-icon.ytd-guide-entry-renderer {
+  color: var(--m3-on-secondary-container) !important;
+  font-weight: 600 !important;
+}
+
+/* M3 Navigation Rail (Mini Guide) */
+html[data-ytmy-enabled="true"] ytd-mini-guide-renderer {
+  background-color: var(--m3-surface-container-low) !important;
+  border-right: 1px solid rgba(var(--m3-on-surface-rgb), 0.05) !important;
+  padding-top: 8px !important;
+}
+
+html[data-ytmy-enabled="true"] ytd-mini-guide-entry-renderer {
+  background-color: transparent !important;
+  border-radius: var(--m3-radius-md) !important;
+  margin: 4px 6px !important;
+  width: calc(100% - 12px) !important;
+}
+
+html[data-ytmy-enabled="true"] ytd-mini-guide-entry-renderer a#endpoint {
+  border-radius: var(--m3-radius-md) !important;
+  padding: 10px 4px !important;
+}
+
+/* Android M3 Navigation Rail Active Pill Indicator around Icon */
+html[data-ytmy-enabled="true"] ytd-mini-guide-entry-renderer[is-active] yt-icon.ytd-mini-guide-entry-renderer,
+html[data-ytmy-enabled="true"] ytd-mini-guide-entry-renderer[aria-current="page"] yt-icon.ytd-mini-guide-entry-renderer {
+  background-color: var(--m3-secondary-container) !important;
+  color: var(--m3-on-secondary-container) !important;
+  border-radius: var(--m3-radius-pill) !important;
+  padding: 4px 16px !important;
+  box-sizing: content-box !important;
+}
+
+html[data-ytmy-enabled="true"] ytd-mini-guide-entry-renderer:hover {
+  background-color: var(--m3-state-hover) !important;
+}
+
+/* Chip Bar Container */
+html[data-ytmy-enabled="true"] ytd-feed-filter-chip-bar-renderer #chips-wrapper.ytd-feed-filter-chip-bar-renderer {
+  background-color: rgba(var(--m3-surface-rgb), 0.95) !important;
+  border-bottom: 1px solid rgba(var(--m3-on-surface-rgb), 0.05) !important;
+}
+
+/* Watch Page & Home Content Spacing */
+html[data-ytmy-enabled="true"] ytd-page-manager {
+  background-color: var(--m3-surface) !important;
+}

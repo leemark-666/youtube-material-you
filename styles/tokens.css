@@ -1,0 +1,146 @@
+/* ==========================================================================
+   YouTube Material You — Semantic Design Tokens & YouTube Spec Overrides
+   ========================================================================== */
+
+html[data-ytmy-enabled="true"],
+html[data-ytmy-enabled="true"][dark],
+html[data-ytmy-enabled="true"] ytd-app,
+html[data-ytmy-enabled="true"] ytd-masthead,
+html[data-ytmy-enabled="true"] ytd-masthead[dark],
+html[data-ytmy-enabled="true"] ytd-watch-flexy,
+html[data-ytmy-enabled="true"] ytd-popup-container,
+html[data-ytmy-enabled="true"] [dark],
+html[data-ytmy-enabled="true"] [light] {
+  /* M3 Shape Scale (Standard) */
+  --m3-radius-xs: 8px;
+  --m3-radius-sm: 12px;
+  --m3-radius-md: 16px;
+  --m3-radius-lg: 20px;
+  --m3-radius-xl: 24px;
+  --m3-radius-pill: 9999px;
+
+  /* M3 Motion Tokens */
+  --m3-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --m3-ease-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --m3-ease-accel: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --m3-duration-fast: 180ms;
+  --m3-duration-medium: 320ms;
+  --m3-duration-color: 480ms;
+
+  /* M3 State Layers */
+  --m3-state-hover: rgba(var(--m3-on-surface-rgb, 28, 27, 31), 0.08);
+  --m3-state-press: rgba(var(--m3-on-surface-rgb, 28, 27, 31), 0.12);
+  --m3-primary-tint-8: rgba(var(--m3-primary-rgb, 66, 133, 244), 0.08);
+  --m3-primary-tint-14: rgba(var(--m3-primary-rgb, 66, 133, 244), 0.14);
+
+  /* M3 Elevation Shadows */
+  --m3-elev-1: 0 1px 2px rgba(0, 0, 0, 0.08), 0 1px 3px 1px rgba(0, 0, 0, 0.05);
+  --m3-elev-2: 0 2px 6px 2px rgba(0, 0, 0, 0.10), 0 1px 2px rgba(0, 0, 0, 0.08);
+  --m3-elev-3: 0 6px 20px 4px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.10);
+
+  /* Typography */
+  --m3-font-sans: "Google Sans", "Product Sans", "Roboto", "Segoe UI Variable", "Microsoft YaHei UI", sans-serif;
+
+  /* Bridge M3 Tonal Tokens -> YouTube Core Spec Variables */
+  --yt-spec-base-background: var(--m3-surface) !important;
+  --yt-spec-raised-background: var(--m3-surface-container-low) !important;
+  --yt-spec-menu-background: var(--m3-surface-container-high) !important;
+  --yt-spec-general-background-a: var(--m3-surface) !important;
+  --yt-spec-general-background-b: var(--m3-surface-container-low) !important;
+  --yt-spec-general-background-c: var(--m3-surface-container) !important;
+  --yt-spec-brand-background-solid: var(--m3-surface) !important;
+  --yt-spec-brand-background-primary: rgba(var(--m3-surface-rgb), 0.92) !important;
+  --yt-spec-brand-background-secondary: var(--m3-surface-container-low) !important;
+  --yt-spec-inverted-background: var(--m3-inverse-surface) !important;
+
+  --yt-spec-text-primary: var(--m3-on-surface) !important;
+  --yt-spec-text-primary-inverse: var(--m3-inverse-on-surface) !important;
+  --yt-spec-text-secondary: var(--m3-on-surface-variant) !important;
+  --yt-spec-text-disabled: var(--m3-outline) !important;
+  --yt-spec-wordmark-text: var(--m3-on-surface) !important;
+  --yt-spec-icon-active-other: var(--m3-on-surface) !important;
+  --yt-spec-icon-inactive: var(--m3-on-surface-variant) !important;
+  --yt-spec-icon-disabled: var(--m3-outline) !important;
+  --yt-spec-icon-active-button-link: var(--m3-primary) !important;
+  --yt-spec-brand-icon-active: var(--m3-on-surface) !important;
+  --yt-spec-brand-icon-inactive: var(--m3-on-surface-variant) !important;
+  --yt-spec-filled-button-text: var(--m3-on-primary) !important;
+  --yt-spec-touch-response: var(--m3-on-surface) !important;
+  --yt-spec-touch-response-inverse: var(--m3-inverse-on-surface) !important;
+
+  --yt-spec-badge-chip-background: var(--m3-surface-container-high) !important;
+  --yt-spec-additive-background: var(--m3-surface-container-high) !important;
+  --yt-spec-button-chip-background-hover: var(--m3-surface-container-highest) !important;
+  --yt-spec-10-percent-layer: var(--m3-outline-variant) !important;
+  --yt-spec-outline: var(--m3-outline-variant) !important;
+
+  --yt-spec-call-to-action: var(--m3-primary) !important;
+  --yt-spec-call-to-action-inverse: var(--m3-on-primary) !important;
+  --yt-spec-suggested-action: var(--m3-primary-container) !important;
+  --yt-spec-suggested-action-hover: var(--m3-secondary-container) !important;
+  --yt-spec-themed-blue: var(--m3-primary) !important;
+  --yt-spec-selected-nav-text: var(--m3-on-secondary-container) !important;
+
+  /* Searchbar internal tokens */
+  --ytd-searchbox-background: var(--m3-surface-container-high) !important;
+  --ytd-searchbox-legacy-button-color: var(--m3-surface-container-highest) !important;
+  --ytd-searchbox-legacy-button-border-color: transparent !important;
+  --ytd-searchbox-legacy-border-color: transparent !important;
+  --ytd-searchbox-text-color: var(--m3-on-surface) !important;
+}
+
+html[data-ytmy-enabled="true"] {
+  background-color: var(--m3-surface) !important;
+  color: var(--m3-on-surface) !important;
+  accent-color: var(--m3-primary);
+}
+
+html[data-ytmy-enabled="true"][data-ytmy-dark="false"] {
+  color-scheme: light;
+}
+
+html[data-ytmy-enabled="true"][data-ytmy-dark="true"] {
+  color-scheme: dark;
+  --m3-elev-1: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --m3-elev-2: 0 4px 12px rgba(0, 0, 0, 0.42);
+  --m3-elev-3: 0 8px 28px rgba(0, 0, 0, 0.56);
+}
+
+/* Expressive Extra-Round Shape Scale */
+html[data-ytmy-enabled="true"][data-ytmy-roundness="expressive"] {
+  --m3-radius-xs: 12px;
+  --m3-radius-sm: 16px;
+  --m3-radius-md: 22px;
+  --m3-radius-lg: 26px;
+  --m3-radius-xl: 30px;
+}
+
+html[data-ytmy-enabled="true"] body,
+html[data-ytmy-enabled="true"] ytd-app {
+  background-color: var(--m3-surface) !important;
+  color: var(--m3-on-surface) !important;
+  font-family: var(--m3-font-sans) !important;
+}
+
+/* Native Android Slim Rounded Scrollbars */
+html[data-ytmy-enabled="true"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html[data-ytmy-enabled="true"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html[data-ytmy-enabled="true"] ::-webkit-scrollbar-thumb {
+  background: rgba(var(--m3-on-surface-rgb, 140, 140, 140), 0.24);
+  border-radius: var(--m3-radius-pill);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+html[data-ytmy-enabled="true"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--m3-primary-rgb, 66, 133, 244), 0.55);
+  border: 1px solid transparent;
+  background-clip: content-box;
+}

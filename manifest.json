@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Material You",
+  "version": "1.0.0",
+  "version_name": "1.0.0-beta",
+  "description": "将 YouTube 网页版重塑为 Android 14–16 原生 Material You 风格：莫奈动态取色、胶囊导航、大圆角卡片、水波纹动效与 AMOLED 纯黑支持。",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://i.ytimg.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "YouTube Material You",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "js/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "run_at": "document_start",
+      "css": [
+        "styles/tokens.css",
+        "styles/layout.css",
+        "styles/components.css",
+        "styles/player.css",
+        "styles/motion.css",
+        "styles/declutter.css"
+      ],
+      "js": [
+        "js/defaults.js",
+        "js/monet.js",
+        "js/ripple.js",
+        "js/content.js"
+      ]
+    }
+  ]
+}

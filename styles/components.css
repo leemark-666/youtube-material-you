@@ -1,0 +1,206 @@
+/* ==========================================================================
+   YouTube Material You — Cards, Chips, Action Pills, Comments & Menus
+   ========================================================================== */
+
+/* Category Filter Chips (M3 Filter Chips) */
+html[data-ytmy-enabled="true"] yt-chip-cloud-chip-renderer,
+html[data-ytmy-enabled="true"] .ytChipShapeChip {
+  border-radius: var(--m3-radius-sm) !important;
+  border: 1px solid var(--m3-outline-variant) !important;
+  background-color: var(--m3-surface-container-low) !important;
+  color: var(--m3-on-surface) !important;
+  font-weight: 500 !important;
+}
+
+html[data-ytmy-enabled="true"] yt-chip-cloud-chip-renderer:hover,
+html[data-ytmy-enabled="true"] .ytChipShapeChip:hover {
+  background-color: var(--m3-surface-container-high) !important;
+  border-color: var(--m3-outline) !important;
+}
+
+html[data-ytmy-enabled="true"] yt-chip-cloud-chip-renderer[selected],
+html[data-ytmy-enabled="true"] .ytChipShapeActive {
+  background-color: var(--m3-primary-container) !important;
+  color: var(--m3-on-primary-container) !important;
+  border-color: transparent !important;
+  font-weight: 600 !important;
+}
+
+html[data-ytmy-enabled="true"] yt-chip-cloud-chip-renderer[selected] #text.yt-chip-cloud-chip-renderer {
+  color: var(--m3-on-primary-container) !important;
+}
+
+/* Video Cards (Homepage Grid & Modern Lockup Cards) */
+html[data-ytmy-enabled="true"] ytd-rich-item-renderer #content.ytd-rich-item-renderer {
+  background-color: var(--m3-surface-container-low) !important;
+  border-radius: var(--m3-radius-lg) !important;
+  padding: 10px !important;
+  border: 1px solid rgba(var(--m3-on-surface-rgb), 0.05) !important;
+  box-shadow: var(--m3-elev-1) !important;
+  box-sizing: border-box !important;
+}
+
+html[data-ytmy-enabled="true"] ytd-rich-item-renderer #content.ytd-rich-item-renderer:hover {
+  background-color: var(--m3-surface-container) !important;
+  border-color: rgba(var(--m3-primary-rgb), 0.28) !important;
+  box-shadow: var(--m3-elev-2) !important;
+  transform: translateY(-2px);
+}
+
+/* Rounded Thumbnails Across Feed, Search & Watch Sidebar */
+html[data-ytmy-enabled="true"] ytd-thumbnail a#thumbnail.ytd-thumbnail,
+html[data-ytmy-enabled="true"] ytd-thumbnail.ytd-rich-grid-media,
+html[data-ytmy-enabled="true"] yt-thumbnail-view-model,
+html[data-ytmy-enabled="true"] .yt-thumbnail-view-model--aspect-ratio-16-by-9,
+html[data-ytmy-enabled="true"] ytd-playlist-thumbnail {
+  border-radius: var(--m3-radius-md) !important;
+  overflow: hidden !important;
+}
+
+/* Duration Badges -> M3 Pill Style */
+html[data-ytmy-enabled="true"] ytd-thumbnail-overlay-time-status-renderer,
+html[data-ytmy-enabled="true"] badge-shape.badge-shape-wiz--thumbnail-default {
+  border-radius: var(--m3-radius-xs) !important;
+  padding: 2px 7px !important;
+}
+
+/* Sidebar Recommended Videos (Watch Page Secondary Column) */
+html[data-ytmy-enabled="true"] ytd-watch-next-secondary-results-renderer ytd-compact-video-renderer,
+html[data-ytmy-enabled="true"] ytd-watch-next-secondary-results-renderer yt-lockup-view-model {
+  background-color: var(--m3-surface-container-low) !important;
+  border-radius: var(--m3-radius-md) !important;
+  padding: 8px !important;
+  margin-bottom: 10px !important;
+  border: 1px solid rgba(var(--m3-on-surface-rgb), 0.04) !important;
+  box-sizing: border-box !important;
+}
+
+html[data-ytmy-enabled="true"] ytd-watch-next-secondary-results-renderer ytd-compact-video-renderer:hover,
+html[data-ytmy-enabled="true"] ytd-watch-next-secondary-results-renderer yt-lockup-view-model:hover {
+  background-color: var(--m3-surface-container) !important;
+  border-color: rgba(var(--m3-primary-rgb), 0.26) !important;
+}
+
+/* Search Result Cards */
+html[data-ytmy-enabled="true"] ytd-search ytd-video-renderer,
+html[data-ytmy-enabled="true"] ytd-search ytd-channel-renderer {
+  background-color: var(--m3-surface-container-low) !important;
+  border-radius: var(--m3-radius-lg) !important;
+  padding: 12px !important;
+  margin-bottom: 12px !important;
+  border: 1px solid rgba(var(--m3-on-surface-rgb), 0.05) !important;
+}
+
+html[data-ytmy-enabled="true"] ytd-search ytd-video-renderer:hover {
+  background-color: var(--m3-surface-container) !important;
+  border-color: rgba(var(--m3-primary-rgb), 0.24) !important;
+}
+
+/* Watch Page Metadata, Action Buttons & Description Card */
+html[data-ytmy-enabled="true"] ytd-watch-metadata #title h1 {
+  letter-spacing: -0.015em;
+  color: var(--m3-on-surface) !important;
+}
+
+/* Subscribe Button -> M3 Filled Primary Pill */
+html[data-ytmy-enabled="true"] #subscribe-button .yt-spec-button-shape-next--filled,
+html[data-ytmy-enabled="true"] ytd-subscribe-button-renderer .yt-spec-button-shape-next--filled {
+  background-color: var(--m3-primary) !important;
+  color: var(--m3-on-primary) !important;
+  border-radius: var(--m3-radius-pill) !important;
+  font-weight: 600 !important;
+}
+
+html[data-ytmy-enabled="true"] #subscribe-button .yt-spec-button-shape-next--filled:hover,
+html[data-ytmy-enabled="true"] ytd-subscribe-button-renderer .yt-spec-button-shape-next--filled:hover {
+  filter: brightness(1.06);
+  box-shadow: var(--m3-elev-1) !important;
+}
+
+/* Tonal Action Buttons (Like, Dislike, Share, Save, Clip) */
+html[data-ytmy-enabled="true"] .yt-spec-button-shape-next--tonal,
+html[data-ytmy-enabled="true"] .yt-spec-button-shape-next--mono.yt-spec-button-shape-next--tonal {
+  background-color: var(--m3-surface-container-high) !important;
+  color: var(--m3-on-surface) !important;
+  border-radius: var(--m3-radius-pill) !important;
+}
+
+html[data-ytmy-enabled="true"] .yt-spec-button-shape-next--tonal:hover {
+  background-color: var(--m3-secondary-container) !important;
+  color: var(--m3-on-secondary-container) !important;
+}
+
+/* Segmented Like/Dislike Pill Preservation */
+html[data-ytmy-enabled="true"] .yt-spec-button-shape-next--segmented-start {
+  border-radius: var(--m3-radius-pill) 0 0 var(--m3-radius-pill) !important;
+}
+
+html[data-ytmy-enabled="true"] .yt-spec-button-shape-next--segmented-end {
+  border-radius: 0 var(--m3-radius-pill) var(--m3-radius-pill) 0 !important;
+}
+
+/* Video Description Box -> M3 Surface Container Card */
+html[data-ytmy-enabled="true"] ytd-watch-metadata #description.ytd-watch-metadata {
+  background-color: var(--m3-surface-container) !important;
+  border-radius: var(--m3-radius-lg) !important;
+  border: 1px solid rgba(var(--m3-on-surface-rgb), 0.06) !important;
+  padding: 14px 16px !important;
+}
+
+html[data-ytmy-enabled="true"] ytd-watch-metadata #description.ytd-watch-metadata:hover {
+  background-color: var(--m3-surface-container-high) !important;
+}
+
+/* Comments Section & Comment Cards */
+html[data-ytmy-enabled="true"] ytd-comments#comments {
+  background-color: var(--m3-surface-container-low) !important;
+  border-radius: var(--m3-radius-xl) !important;
+  padding: 18px 20px !important;
+  margin-top: 16px !important;
+  border: 1px solid rgba(var(--m3-on-surface-rgb), 0.05) !important;
+}
+
+html[data-ytmy-enabled="true"] ytd-comment-thread-renderer {
+  padding: 10px 12px !important;
+  border-radius: var(--m3-radius-md) !important;
+  margin-bottom: 6px !important;
+}
+
+html[data-ytmy-enabled="true"] ytd-comment-thread-renderer:hover {
+  background-color: var(--m3-surface-container) !important;
+}
+
+/* Live Chat / Playlist Panels */
+html[data-ytmy-enabled="true"] ytd-live-chat-frame,
+html[data-ytmy-enabled="true"] ytd-playlist-panel-renderer #container.ytd-playlist-panel-renderer,
+html[data-ytmy-enabled="true"] ytd-engagement-panel-section-list-renderer {
+  border-radius: var(--m3-radius-lg) !important;
+  border: 1px solid var(--m3-outline-variant) !important;
+  background-color: var(--m3-surface-container-low) !important;
+  overflow: hidden !important;
+}
+
+/* Popup Menus, Account Sheet & Dialogs (M3 Dialog / Menu Elevation) */
+html[data-ytmy-enabled="true"] ytd-multi-page-menu-renderer,
+html[data-ytmy-enabled="true"] ytd-menu-popup-renderer,
+html[data-ytmy-enabled="true"] tp-yt-paper-dialog,
+html[data-ytmy-enabled="true"] yt-sheet-view-model {
+  background-color: var(--m3-surface-container-high) !important;
+  border-radius: var(--m3-radius-lg) !important;
+  border: 1px solid var(--m3-outline-variant) !important;
+  box-shadow: var(--m3-elev-3) !important;
+  overflow: hidden !important;
+}
+
+html[data-ytmy-enabled="true"] ytd-menu-service-item-renderer:hover,
+html[data-ytmy-enabled="true"] ytd-toggle-menu-service-item-renderer:hover,
+html[data-ytmy-enabled="true"] tp-yt-paper-item:hover {
+  background-color: var(--m3-secondary-container) !important;
+  color: var(--m3-on-secondary-container) !important;
+}
+
+/* Links & Hashtags Accented with Monet Primary */
+html[data-ytmy-enabled="true"] a.yt-core-attributed-string__link--call-to-action-color,
+html[data-ytmy-enabled="true"] #super-title a.yt-simple-endpoint {
+  color: var(--m3-primary) !important;
+}
