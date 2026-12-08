@@ -13,6 +13,8 @@
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-6750A4?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-B35C1E?style=for-the-badge)
 
+**简体中文** | [English](README.en.md)
+
 </div>
 
 ---
@@ -99,6 +101,12 @@ youtube-material-you/
 - [ ] 计划后续支持：频道页自动提取横幅主色、自定义卡片密度、更多 M3 Expressive 微动效及多语言界面。
 
 如果你在使用中遇到任何样式错位或兼容问题，欢迎带上截图与页面链接提 **[Issue](../../issues)**！
+
+---
+
+## 🤖 开发说明
+
+本项目由作者主导交互设计、实机测试与性能优化方向，并借助 AI 编程助手协作完成代码实现与迭代打磨。所有功能均已打包并在 Chrome 真实环境验证，欢迎代码审查、反馈 Bug 或直接提交 PR 一起改进。
 
 ---
 
