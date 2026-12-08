@@ -1,20 +1,21 @@
 /* ==========================================================================
-   YouTube Material You — Lightweight Motion & M3 Click Ripple Wave
+   YouTube Material You — Zero-Lag Theme Switch, Hue Glide & M3 Click Ripple
    ========================================================================== */
 
 /*
- * Keep color transitions strictly scoped to a tiny set of top-level layout shells
- * (never use universal selectors on YouTube's 20,000+ node Polymer DOM).
+ * Light <-> Dark switches are intentionally instantaneous (0ms) so YouTube flips
+ * in exact frame lockstep with Windows / Chrome UI with zero split-brain lag.
+ * Only Monet accent hue shifts (swatch click or new video) trigger a smooth glide.
  */
-html[data-ytmy-enabled="true"] body,
-html[data-ytmy-enabled="true"] ytd-app,
-html[data-ytmy-enabled="true"] ytd-masthead #background.ytd-masthead,
-html[data-ytmy-enabled="true"] #guide-content.ytd-app,
-html[data-ytmy-enabled="true"] ytd-mini-guide-renderer,
-html[data-ytmy-enabled="true"] #ytd-player.ytd-watch-flexy {
+html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] body,
+html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] ytd-app,
+html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] ytd-masthead #background.ytd-masthead,
+html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] #guide-content.ytd-app,
+html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] ytd-mini-guide-renderer,
+html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] #ytd-player.ytd-watch-flexy {
   transition:
-    background-color 220ms var(--m3-ease-emphasized),
-    box-shadow 220ms var(--m3-ease-emphasized);
+    background-color 240ms var(--m3-ease-emphasized),
+    box-shadow 240ms var(--m3-ease-emphasized);
 }
 
 /* Tactile Press Micro-Scale on Buttons & Chips */
@@ -60,12 +61,12 @@ html[data-ytmy-enabled="true"] .yt-spec-button-shape-next:active {
 
 /* Accessibility: Respect OS Reduced Motion Setting */
 @media (prefers-reduced-motion: reduce) {
-  html[data-ytmy-enabled="true"] body,
-  html[data-ytmy-enabled="true"] ytd-app,
-  html[data-ytmy-enabled="true"] ytd-masthead #background.ytd-masthead,
-  html[data-ytmy-enabled="true"] #guide-content.ytd-app,
-  html[data-ytmy-enabled="true"] ytd-mini-guide-renderer,
-  html[data-ytmy-enabled="true"] #ytd-player.ytd-watch-flexy,
+  html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] body,
+  html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] ytd-app,
+  html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] ytd-masthead #background.ytd-masthead,
+  html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] #guide-content.ytd-app,
+  html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] ytd-mini-guide-renderer,
+  html[data-ytmy-enabled="true"][data-ytmy-hue-shift="true"] #ytd-player.ytd-watch-flexy,
   .ytmy-ripple-wave {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;

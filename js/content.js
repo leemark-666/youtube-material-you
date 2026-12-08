@@ -1,8 +1,9 @@
 (() => {
   'use strict';
 
-  const CACHE_KEY = 'ytmy_fast_cache_v2';
+  const CACHE_KEY = 'ytmy_fast_cache_v3';
   const STYLE_ID = 'ytmy-live-vars';
+  const VIDEO_ID_RE = /^[A-Za-z0-9_-]{11}$/;
   const DEFAULTS = globalThis.YTMY_DEFAULTS;
   const MONET = globalThis.YTMY_MONET;
   const RIPPLE = globalThis.YTMY_RIPPLE;
@@ -23,8 +24,9 @@
     dynamicSeedHex: null,
     dynamicGlowRgb: null,
     lastUrl: location.href,
-    lastPaletteSig: '',
-    lastAttrSig: ''
+    lastStyleSig: '',
+    lastAttrSig: '',
+    hydrated: false
   };
 
   let requestSeq = 0;
@@ -33,6 +35,15 @@
   let pendingRaf = 0;
   let pendingRender = null;
   let cacheSaveTimer = 0;
+  let hueShiftTimer = 0;
+
+  function isExtensionAlive() {
+    try {
+      return Boolean(chrome && chrome.runtime && chrome.runtime.id);
+    } catch (_err) {
+      return false;
+    }
+  }
 
   function isSystemDark() {
     return Boolean(systemDarkMq && systemDarkMq.matches);
@@ -51,7 +62,7 @@
       const url = new URL(urlStr);
       if (url.pathname === '/watch') {
         const v = url.searchParams.get('v');
-        if (v && /^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+        if (v && VIDEO_ID_RE.test(v)) return v;
       }
     } catch (_err) {
       // ignore malformed URL
@@ -70,14 +81,13 @@
           CACHE_KEY,
           JSON.stringify({
             settings: state.settings,
-            dark: state.dark,
             seedHex: state.activeSeedHex
           })
         );
       } catch (_err) {
         // ignore storage restrictions
       }
-    }, 250);
+    }, 220);
   }
 
   function loadFastCache() {
@@ -108,10 +118,24 @@
       styleEl.remove();
     }
     styleEl = null;
-    state.lastPaletteSig = '';
+    state.lastStyleSig = '';
   }
 
-  // Synchronously align <html dark>, <ytd-masthead dark>, and color-scheme without observer loops
+  // Smooth Monet accent glide ONLY on hue changes (never on Light <-> Dark flips)
+  function triggerHueShift() {
+    if (!state.hydrated) return;
+    const root = document.documentElement;
+    root.setAttribute('data-ytmy-hue-shift', 'true');
+    if (hueShiftTimer) {
+      window.clearTimeout(hueShiftTimer);
+    }
+    hueShiftTimer = window.setTimeout(() => {
+      root.removeAttribute('data-ytmy-hue-shift');
+      hueShiftTimer = 0;
+    }, 260);
+  }
+
+  // Align <html dark> & <ytd-masthead dark> cleanly for non-CSS YouTube JS/SVG edge cases
   function syncNativeDarkAttribute(targetDark, restoreNative = false) {
     const root = document.documentElement;
     const shouldBeDark = restoreNative ? state.nativeYoutubeDark : Boolean(targetDark);
@@ -131,15 +155,6 @@
       }
     }
 
-    const desiredScheme = restoreNative ? '' : (shouldBeDark ? 'dark' : 'light');
-    if (root.style.colorScheme !== desiredScheme) {
-      if (desiredScheme) {
-        root.style.setProperty('color-scheme', desiredScheme);
-      } else {
-        root.style.removeProperty('color-scheme');
-      }
-    }
-
     if (darkObserver) {
       darkObserver.takeRecords();
     }
@@ -152,12 +167,12 @@
     if (!s.enabled) {
       if (state.lastAttrSig !== 'DISABLED') {
         root.removeAttribute('data-ytmy-enabled');
-        root.removeAttribute('data-ytmy-dark');
-        root.removeAttribute('data-ytmy-amoled');
+        root.removeAttribute('data-ytmy-mode');
         root.removeAttribute('data-ytmy-roundness');
         root.removeAttribute('data-ytmy-glow');
         root.removeAttribute('data-ytmy-hide-shorts');
         root.removeAttribute('data-ytmy-hide-promos');
+        root.removeAttribute('data-ytmy-hue-shift');
         removeLiveStyleEl();
         syncNativeDarkAttribute(state.nativeYoutubeDark, true);
         RIPPLE.setEnabled(false);
@@ -166,83 +181,81 @@
       return;
     }
 
+    const mode = s.themeMode || 'system';
     const attrSig = [
-      state.dark ? '1' : '0',
-      s.amoledDark ? '1' : '0',
+      mode,
       s.roundness,
       s.ambientGlow ? '1' : '0',
       s.hideShorts ? '1' : '0',
       s.hidePromos ? '1' : '0',
-      s.rippleEnabled ? '1' : '0',
-      s.themeMode || 'system'
+      s.rippleEnabled ? '1' : '0'
     ].join('|');
 
     if (attrSig !== state.lastAttrSig) {
       root.setAttribute('data-ytmy-enabled', 'true');
-      root.setAttribute('data-ytmy-dark', state.dark ? 'true' : 'false');
-      root.setAttribute('data-ytmy-amoled', state.dark && s.amoledDark ? 'true' : 'false');
+      root.setAttribute('data-ytmy-mode', mode);
       root.setAttribute('data-ytmy-roundness', s.roundness === 'expressive' ? 'expressive' : 'standard');
       root.setAttribute('data-ytmy-glow', s.ambientGlow ? 'true' : 'false');
       root.setAttribute('data-ytmy-hide-shorts', s.hideShorts ? 'true' : 'false');
       root.setAttribute('data-ytmy-hide-promos', s.hidePromos ? 'true' : 'false');
-
-      if (s.themeMode === 'youtube') {
-        syncNativeDarkAttribute(state.nativeYoutubeDark, true);
-      } else {
-        syncNativeDarkAttribute(state.dark, false);
-      }
-
       RIPPLE.setEnabled(Boolean(s.rippleEnabled));
       state.lastAttrSig = attrSig;
     }
+
+    if (mode === 'youtube') {
+      syncNativeDarkAttribute(state.nativeYoutubeDark, true);
+    } else {
+      syncNativeDarkAttribute(state.dark, false);
+    }
   }
 
-  function commitPaletteNow(seedHex, overrideGlowRgb = null) {
+  function commitPaletteNow(seedHex, overrideGlowRgb = null, animateHue = false) {
     if (!state.settings.enabled) {
       applyDomAttributes();
       return;
     }
 
+    const mode = state.settings.themeMode || 'system';
     const normalizedSeed = MONET.normalizeHex(seedHex, state.settings.seedColor);
-    const paletteSig = `${state.dark ? 1 : 0}|${state.settings.amoledDark ? 1 : 0}|${normalizedSeed}|${overrideGlowRgb || ''}`;
+    const seedChanged = normalizedSeed !== state.activeSeedHex;
+    const styleSig = `${mode}|${state.settings.amoledDark ? 1 : 0}|${normalizedSeed}|${overrideGlowRgb || ''}`;
     state.activeSeedHex = normalizedSeed;
 
-    if (paletteSig !== state.lastPaletteSig) {
-      const theme = MONET.generateTheme(normalizedSeed, {
-        dark: state.dark,
-        amoled: state.settings.amoledDark
-      });
-
-      const entries = Object.entries(theme.cssVars);
-      const decls = [];
-      for (let i = 0; i < entries.length; i++) {
-        const key = entries[i][0];
-        const val = key === '--m3-glow-rgb' && overrideGlowRgb ? overrideGlowRgb : entries[i][1];
-        decls.push(`${key}:${val}`);
+    // Only rewrite <style> when mode/amoled/seed actually changes — NEVER on OS light/dark flip!
+    if (styleSig !== state.lastStyleSig) {
+      if (animateHue && seedChanged) {
+        triggerHueShift();
       }
-
-      // Atomic single-write stylesheet injection (avoids 29 sequential inline style mutations)
+      const built = MONET.buildDualPaletteCss(normalizedSeed, {
+        mode,
+        amoled: state.settings.amoledDark,
+        overrideGlowRgb,
+        scope: 'html[data-ytmy-enabled="true"]'
+      });
       const el = getOrCreateStyleEl();
-      el.textContent = `html[data-ytmy-enabled="true"]{${decls.join(';')};}`;
-      state.lastPaletteSig = paletteSig;
+      el.textContent = built.css;
+      state.lastStyleSig = styleSig;
     }
 
     applyDomAttributes();
     scheduleSaveFastCache();
   }
 
-  function schedulePalette(seedHex, overrideGlowRgb = null, immediate = false) {
+  function schedulePalette(seedHex, overrideGlowRgb = null, options = {}) {
+    const immediate = Boolean(options.immediate);
+    const animateHue = Boolean(options.animateHue);
+
     if (immediate) {
       if (pendingRaf) {
         window.cancelAnimationFrame(pendingRaf);
         pendingRaf = 0;
       }
       pendingRender = null;
-      commitPaletteNow(seedHex, overrideGlowRgb);
+      commitPaletteNow(seedHex, overrideGlowRgb, animateHue);
       return;
     }
 
-    pendingRender = { seedHex, overrideGlowRgb };
+    pendingRender = { seedHex, overrideGlowRgb, animateHue };
     if (pendingRaf) return;
 
     pendingRaf = window.requestAnimationFrame(() => {
@@ -250,37 +263,48 @@
       const job = pendingRender;
       pendingRender = null;
       if (job) {
-        commitPaletteNow(job.seedHex, job.overrideGlowRgb);
+        commitPaletteNow(job.seedHex, job.overrideGlowRgb, job.animateHue);
       }
     });
   }
 
-  function getActiveSeedAndGlow() {
-    if (state.settings.dynamicColor && state.currentVideoId && state.dynamicSeedHex) {
-      return { seed: state.dynamicSeedHex, glow: state.dynamicGlowRgb };
-    }
-    return { seed: state.settings.seedColor, glow: null };
-  }
-
-  function reconcileDarkMode() {
-    const nextDark = resolveEffectiveDark();
-    const darkChanged = nextDark !== state.dark;
-    state.dark = nextDark;
-
-    if (!state.settings.enabled) {
-      applyDomAttributes();
+  function requestThumbnailColor(videoId, onDone) {
+    if (!isExtensionAlive()) {
+      onDone(null);
       return;
     }
-
-    if (darkChanged) {
-      const { seed, glow } = getActiveSeedAndGlow();
-      schedulePalette(seed, glow, false);
-    } else if (state.settings.themeMode !== 'youtube') {
-      syncNativeDarkAttribute(state.dark, false);
+    try {
+      chrome.runtime.sendMessage(
+        { type: 'EXTRACT_THUMBNAIL_COLOR', videoId },
+        (response) => {
+          if (chrome.runtime.lastError) {
+            onDone(null);
+            return;
+          }
+          if (response && response.ok && response.result && response.result.seedHex) {
+            videoColorCache.set(videoId, response.result);
+            onDone(response.result);
+          } else {
+            videoColorCache.set(videoId, null);
+            onDone(null);
+          }
+        }
+      );
+    } catch (_err) {
+      onDone(null);
     }
   }
 
-  function refreshActiveColor(immediate = false) {
+  function prefetchVideoColor(videoId) {
+    if (!state.settings.enabled || !state.settings.dynamicColor) return;
+    if (!videoId || !VIDEO_ID_RE.test(videoId) || videoColorCache.has(videoId)) return;
+    requestThumbnailColor(videoId, () => {});
+  }
+
+  function refreshActiveColor(options = {}) {
+    const immediate = Boolean(options.immediate);
+    const animateHue = Boolean(options.animateHue);
+
     if (!state.settings.enabled) {
       applyDomAttributes();
       return;
@@ -292,7 +316,7 @@
     if (!videoId || !state.settings.dynamicColor) {
       state.dynamicSeedHex = null;
       state.dynamicGlowRgb = null;
-      schedulePalette(state.settings.seedColor, null, immediate);
+      schedulePalette(state.settings.seedColor, null, { immediate, animateHue });
       return;
     }
 
@@ -302,48 +326,28 @@
       if (cached && cached.seedHex) {
         state.dynamicSeedHex = cached.seedHex;
         state.dynamicGlowRgb = cached.glowRgb || null;
-        schedulePalette(state.dynamicSeedHex, state.dynamicGlowRgb, immediate);
+        schedulePalette(state.dynamicSeedHex, state.dynamicGlowRgb, { immediate, animateHue });
       } else {
         state.dynamicSeedHex = null;
         state.dynamicGlowRgb = null;
-        schedulePalette(state.settings.seedColor, null, immediate);
+        schedulePalette(state.settings.seedColor, null, { immediate, animateHue });
       }
       return;
     }
 
     const mySeq = ++requestSeq;
-
-    try {
-      chrome.runtime.sendMessage(
-        { type: 'EXTRACT_THUMBNAIL_COLOR', videoId },
-        (response) => {
-          if (chrome.runtime.lastError) {
-            if (mySeq === requestSeq) {
-              state.dynamicSeedHex = null;
-              state.dynamicGlowRgb = null;
-              schedulePalette(state.settings.seedColor, null, false);
-            }
-            return;
-          }
-
-          if (mySeq !== requestSeq) return;
-
-          if (response && response.ok && response.result && response.result.seedHex) {
-            videoColorCache.set(videoId, response.result);
-            state.dynamicSeedHex = response.result.seedHex;
-            state.dynamicGlowRgb = response.result.glowRgb || null;
-            schedulePalette(state.dynamicSeedHex, state.dynamicGlowRgb, false);
-          } else {
-            videoColorCache.set(videoId, null);
-            state.dynamicSeedHex = null;
-            state.dynamicGlowRgb = null;
-            schedulePalette(state.settings.seedColor, null, false);
-          }
-        }
-      );
-    } catch (_err) {
-      schedulePalette(state.settings.seedColor, null, false);
-    }
+    requestThumbnailColor(videoId, (result) => {
+      if (mySeq !== requestSeq) return;
+      if (result && result.seedHex) {
+        state.dynamicSeedHex = result.seedHex;
+        state.dynamicGlowRgb = result.glowRgb || null;
+        schedulePalette(state.dynamicSeedHex, state.dynamicGlowRgb, { immediate: false, animateHue: true });
+      } else {
+        state.dynamicSeedHex = null;
+        state.dynamicGlowRgb = null;
+        schedulePalette(state.settings.seedColor, null, { immediate: false, animateHue: true });
+      }
+    });
   }
 
   function handleSettingsChanged(partial) {
@@ -355,7 +359,11 @@
         break;
       }
     }
-    if (!changed) return; // Zero-cost dedup when storage.onChanged follows sendMessage
+    if (!changed) return;
+
+    const onlySeedChanged = nextSettings.seedColor !== state.settings.seedColor &&
+      nextSettings.themeMode === state.settings.themeMode &&
+      nextSettings.amoledDark === state.settings.amoledDark;
 
     state.settings = nextSettings;
     state.dark = resolveEffectiveDark();
@@ -367,9 +375,15 @@
     }
 
     if (state.settings.dynamicColor && state.currentVideoId && state.dynamicSeedHex) {
-      schedulePalette(state.dynamicSeedHex, state.dynamicGlowRgb, false);
+      schedulePalette(state.dynamicSeedHex, state.dynamicGlowRgb, {
+        immediate: !onlySeedChanged,
+        animateHue: onlySeedChanged
+      });
     } else {
-      refreshActiveColor(false);
+      refreshActiveColor({
+        immediate: !onlySeedChanged,
+        animateHue: onlySeedChanged
+      });
     }
   }
 
@@ -378,16 +392,20 @@
     const nextVideoId = getWatchVideoId(nextUrl);
     if (nextUrl !== state.lastUrl || nextVideoId !== state.currentVideoId) {
       state.lastUrl = nextUrl;
-      refreshActiveColor(false);
+      refreshActiveColor({ immediate: false, animateHue: true });
     }
   }
 
   function initObservers() {
-    // 1. Live OS / Chrome prefers-color-scheme listener
+    // 1. Visual theme ALREADY flips at 0ms via pure CSS @media (prefers-color-scheme: dark);
+    //    this listener ONLY keeps <html dark> / <ytd-masthead dark> aligned immediately with zero CSS rewrite!
     if (systemDarkMq) {
       const onSystemChange = () => {
-        if (state.settings.themeMode === 'system') {
-          reconcileDarkMode();
+        if (!state.settings.enabled) return;
+        const nextDark = resolveEffectiveDark();
+        state.dark = nextDark;
+        if ((state.settings.themeMode || 'system') === 'system') {
+          syncNativeDarkAttribute(nextDark, false);
         }
       };
       if (typeof systemDarkMq.addEventListener === 'function') {
@@ -397,21 +415,25 @@
       }
     }
 
-    // 2. Reconcile immediately when returning to a background tab
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && state.settings.enabled) {
-        reconcileDarkMode();
+    // 2. Align immediately when returning to a tab or refocusing Chrome
+    const syncOnFocus = () => {
+      if (document.hidden || !state.settings.enabled) return;
+      const nextDark = resolveEffectiveDark();
+      state.dark = nextDark;
+      if ((state.settings.themeMode || 'system') !== 'youtube') {
+        syncNativeDarkAttribute(nextDark, false);
       }
-    });
+    };
+    document.addEventListener('visibilitychange', syncOnFocus);
+    window.addEventListener('focus', syncOnFocus, { passive: true });
 
-    // 3. Watch YouTube's own <html dark> changes
+    // 3. Watch YouTube's own <html dark> mutations
     darkObserver = new MutationObserver(() => {
       const domDark = document.documentElement.hasAttribute('dark');
-      if (state.settings.themeMode === 'youtube' || !state.settings.enabled) {
+      const mode = state.settings.themeMode || 'system';
+      if (mode === 'youtube' || !state.settings.enabled) {
         state.nativeYoutubeDark = domDark;
-        if (state.settings.enabled) {
-          reconcileDarkMode();
-        }
+        state.dark = resolveEffectiveDark();
       } else if (domDark !== state.dark) {
         state.nativeYoutubeDark = domDark;
         syncNativeDarkAttribute(state.dark, false);
@@ -423,14 +445,34 @@
       attributeFilter: ['dark']
     });
 
-    // 4. Watch YouTube Polymer SPA navigations
+    // 4. Prefetch thumbnail color early on yt-navigate-start before watch page finishes rendering
+    window.addEventListener('yt-navigate-start', (event) => {
+      try {
+        const nextVid = event && event.detail && event.detail.endpoint &&
+          event.detail.endpoint.watchEndpoint && event.detail.endpoint.watchEndpoint.videoId;
+        if (nextVid) {
+          prefetchVideoColor(nextVid);
+        }
+      } catch (_err) {
+        // ignore unexpected event shape
+      }
+    }, { passive: true });
+
     window.addEventListener('yt-navigate-finish', checkNavigation, { passive: true });
     window.addEventListener('yt-page-data-updated', checkNavigation, { passive: true });
     window.addEventListener('popstate', checkNavigation, { passive: true });
-    window.setInterval(checkNavigation, 1200);
+
+    // Lightweight fallback only while tab is visible (0% CPU in background tabs)
+    window.setInterval(() => {
+      if (!document.hidden) {
+        checkNavigation();
+      }
+    }, 1800);
   }
 
   function initMessaging() {
+    if (!isExtensionAlive()) return;
+
     chrome.storage.onChanged.addListener((changes, areaName) => {
       if (areaName !== 'sync') return;
       const patch = {};
@@ -456,7 +498,7 @@
       if (message.type === 'YTMY_GET_PAGE_STATE') {
         sendResponse({
           ok: true,
-          dark: state.dark,
+          dark: resolveEffectiveDark(),
           systemDark: isSystemDark(),
           nativeYoutubeDark: state.nativeYoutubeDark,
           videoId: state.currentVideoId,
@@ -472,33 +514,41 @@
   }
 
   function bootstrap() {
-    // 1. Synchronous zero-FOUC hydration from localStorage
+    // 1. Synchronous zero-FOUC dual-palette hydration at document_start
     const cached = loadFastCache();
     if (cached && cached.settings) {
       state.settings = { ...DEFAULTS, ...cached.settings };
     }
     state.dark = resolveEffectiveDark();
     if (state.settings.enabled) {
-      schedulePalette((cached && cached.seedHex) || state.settings.seedColor, null, true);
+      commitPaletteNow((cached && cached.seedHex) || state.settings.seedColor, null, false);
     }
 
     initObservers();
     initMessaging();
 
     // 2. Authoritative load from chrome.storage.sync
-    chrome.storage.sync.get(DEFAULTS, (stored) => {
-      state.settings = { ...DEFAULTS, ...stored };
-      state.dark = resolveEffectiveDark();
-      refreshActiveColor(false);
-    });
+    if (isExtensionAlive()) {
+      chrome.storage.sync.get(DEFAULTS, (stored) => {
+        if (chrome.runtime.lastError) return;
+        state.settings = { ...DEFAULTS, ...stored };
+        state.dark = resolveEffectiveDark();
+        refreshActiveColor({ immediate: true, animateHue: false });
+        state.hydrated = true;
+      });
+    } else {
+      state.hydrated = true;
+    }
 
-    // 3. Ensure masthead & live style node sit cleanly once DOM is parsed
+    // 3. Move live style node into <head> and sync masthead once DOM is ready
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', () => {
         if (styleEl && document.head && styleEl.parentNode !== document.head) {
           document.head.appendChild(styleEl);
         }
-        reconcileDarkMode();
+        if (state.settings.enabled && (state.settings.themeMode || 'system') !== 'youtube') {
+          syncNativeDarkAttribute(resolveEffectiveDark(), false);
+        }
       }, { once: true });
     }
   }

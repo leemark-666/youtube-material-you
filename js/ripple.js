@@ -31,6 +31,9 @@
 
     const host = rawTarget.closest(TARGET_SELECTOR);
     if (!host) return null;
+    if (host.hasAttribute('disabled') || host.getAttribute('aria-disabled') === 'true') {
+      return null;
+    }
 
     const rect = host.getBoundingClientRect();
     if (rect.width < 14 || rect.height < 14 || rect.width > 960 || rect.height > 640) {
@@ -77,35 +80,50 @@
 
     let released = false;
     let removed = false;
+    let releaseDelayTimer = 0;
+    let autoFadeTimer = 0;
+    let removeTimer = 0;
+    let hardRemoveTimer = 0;
+
+    const detachListeners = () => {
+      window.removeEventListener('pointerup', onRelease, true);
+      window.removeEventListener('pointercancel', onRelease, true);
+    };
 
     const removeOverlay = () => {
       if (removed) return;
       removed = true;
+      detachListeners();
+      if (releaseDelayTimer) window.clearTimeout(releaseDelayTimer);
+      if (autoFadeTimer) window.clearTimeout(autoFadeTimer);
+      if (removeTimer) window.clearTimeout(removeTimer);
+      if (hardRemoveTimer) window.clearTimeout(hardRemoveTimer);
       overlay.remove();
     };
 
     const fadeOut = () => {
       if (released) return;
       released = true;
+      detachListeners();
       wave.classList.add('ytmy-ripple-fade');
-      window.setTimeout(removeOverlay, 340);
+      removeTimer = window.setTimeout(removeOverlay, 300);
     };
 
-    // Start GPU-composited scale expansion on next frame
+    function onRelease() {
+      detachListeners();
+      releaseDelayTimer = window.setTimeout(fadeOut, 95);
+    }
+
     window.requestAnimationFrame(() => {
-      wave.classList.add('ytmy-ripple-expand');
+      if (!removed) {
+        wave.classList.add('ytmy-ripple-expand');
+      }
     });
-
-    const onRelease = () => {
-      window.removeEventListener('pointerup', onRelease, true);
-      window.removeEventListener('pointercancel', onRelease, true);
-      window.setTimeout(fadeOut, 110);
-    };
 
     window.addEventListener('pointerup', onRelease, true);
     window.addEventListener('pointercancel', onRelease, true);
-    window.setTimeout(fadeOut, 480);
-    window.setTimeout(removeOverlay, 950);
+    autoFadeTimer = window.setTimeout(fadeOut, 440);
+    hardRemoveTimer = window.setTimeout(removeOverlay, 880);
   }
 
   function setEnabled(next) {

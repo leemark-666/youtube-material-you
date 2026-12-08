@@ -247,6 +247,7 @@
       const inverseSurface = oklchToRgb(0.25, surfaceChroma * 0.85, hue);
       const inverseOnSurface = ensureContrast({ L: 0.96, C: 0.006, H: hue }, inverseSurface, 7.0, 'lighter');
       const glowRgb = oklchToRgb(0.68, clamp(chromaScale * 1.05, 0.05, 0.17), hue);
+      const playerScrim = oklchToRgb(0.18, surfaceChroma * 0.85, hue);
 
       tokens = {
         primary, onPrimary, primaryContainer, onPrimaryContainer,
@@ -256,7 +257,8 @@
         surfaceLowest, surfaceLow, surfaceContainer, surfaceHigh, surfaceHighest,
         onSurface, onSurfaceVariant, outline, outlineVariant,
         inverseSurface, inverseOnSurface,
-        glowRgb: glowRgb || primaryBase
+        glowRgb: glowRgb || primaryBase,
+        playerScrim
       };
     } else {
       // Material 3 Dark Tonal Scheme (with optional AMOLED pure black surface)
@@ -332,6 +334,7 @@
       const inverseSurface = oklchToRgb(0.92, surfaceChroma * 0.6, hue);
       const inverseOnSurface = ensureContrast({ L: 0.22, C: surfaceChroma * 0.6, H: hue }, inverseSurface, 7.0, 'darker');
       const glowRgb = oklchToRgb(0.64, clamp(chromaScale * 1.15, 0.05, 0.18), hue);
+      const playerScrim = oklchToRgb(amoled ? 0.14 : 0.19, surfaceChroma * 0.85, hue);
 
       tokens = {
         primary, onPrimary, primaryContainer, onPrimaryContainer,
@@ -341,7 +344,8 @@
         surfaceLowest, surfaceLow, surfaceContainer, surfaceHigh, surfaceHighest,
         onSurface, onSurfaceVariant, outline, outlineVariant,
         inverseSurface, inverseOnSurface,
-        glowRgb
+        glowRgb,
+        playerScrim
       };
     }
 
@@ -374,7 +378,21 @@
       '--m3-surface-rgb': rgbTuple(tokens.surface),
       '--m3-surface-low-rgb': rgbTuple(tokens.surfaceLow),
       '--m3-on-surface-rgb': rgbTuple(tokens.onSurface),
-      '--m3-glow-rgb': rgbTuple(tokens.glowRgb)
+      '--m3-glow-rgb': rgbTuple(tokens.glowRgb),
+      '--m3-player-scrim-rgb': rgbTuple(tokens.playerScrim),
+      '--m3-elev-1': dark
+        ? '0 1px 3px rgba(0, 0, 0, 0.36)'
+        : '0 1px 2px rgba(0, 0, 0, 0.08), 0 1px 3px 1px rgba(0, 0, 0, 0.05)',
+      '--m3-elev-2': dark
+        ? '0 4px 12px rgba(0, 0, 0, 0.44)'
+        : '0 2px 6px 2px rgba(0, 0, 0, 0.10), 0 1px 2px rgba(0, 0, 0, 0.08)',
+      '--m3-elev-3': dark
+        ? '0 8px 28px rgba(0, 0, 0, 0.58)'
+        : '0 6px 20px 4px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.10)',
+      '--m3-glow-alpha-outer': dark ? '0.36' : '0.24',
+      '--m3-glow-alpha-inner': dark ? '0.24' : '0.14',
+      '--m3-card-border': dark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.06)',
+      'color-scheme': dark ? 'dark' : 'light'
     };
 
     return {
@@ -386,6 +404,53 @@
     };
   }
 
+  function serializeCssVars(cssVars, overrideGlowRgb = null) {
+    const entries = Object.entries(cssVars);
+    const decls = [];
+    for (let i = 0; i < entries.length; i++) {
+      const key = entries[i][0];
+      const val = key === '--m3-glow-rgb' && overrideGlowRgb ? overrideGlowRgb : entries[i][1];
+      if (key === 'color-scheme') {
+        decls.push(`${key}:${val} !important`);
+      } else {
+        decls.push(`${key}:${val}`);
+      }
+    }
+    return decls.join(';') + ';';
+  }
+
+  // Emit BOTH Light & Dark palettes into native CSS rules so OS theme flips happen at 0ms (Frame 0)
+  function buildDualPaletteCss(seedHex, options = {}) {
+    const amoled = Boolean(options.amoled);
+    const overrideGlowRgb = options.overrideGlowRgb || null;
+    const scope = options.scope || 'html[data-ytmy-enabled="true"]';
+    const mode = options.mode || 'system';
+
+    const lightTheme = generateTheme(seedHex, { dark: false, amoled: false });
+    const darkTheme = generateTheme(seedHex, { dark: true, amoled });
+    const lightDecls = serializeCssVars(lightTheme.cssVars, overrideGlowRgb);
+    const darkDecls = serializeCssVars(darkTheme.cssVars, overrideGlowRgb);
+
+    let css;
+    if (mode === 'light') {
+      css = `${scope}{${lightDecls}}`;
+    } else if (mode === 'dark') {
+      css = `${scope}{${darkDecls}}`;
+    } else if (mode === 'youtube') {
+      css = `${scope}{${lightDecls}}${scope}[dark]{${darkDecls}}`;
+    } else {
+      // 'system': pure CSS @media (prefers-color-scheme: dark) — zero JS latency on OS switch!
+      css = `${scope}{${lightDecls}}@media (prefers-color-scheme: dark){${scope}{${darkDecls}}}`;
+    }
+
+    return {
+      seedHex: lightTheme.seedHex,
+      lightTheme,
+      darkTheme,
+      css
+    };
+  }
+
   globalThis.YTMY_MONET = Object.freeze({
     normalizeHex,
     hexToRgb,
@@ -394,6 +459,8 @@
     oklchToRgb,
     relativeLuminance,
     contrastRatio,
-    generateTheme
+    generateTheme,
+    serializeCssVars,
+    buildDualPaletteCss
   });
 })();

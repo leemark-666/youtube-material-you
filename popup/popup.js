@@ -41,6 +41,7 @@
   let customColorInput = null;
   let storageDebounceTimer = 0;
   let broadcastRaf = 0;
+  let popupStyleEl = null;
 
   function resolvePopupDark() {
     const mode = settings.themeMode || 'system';
@@ -51,29 +52,35 @@
   }
 
   function applyPopupTheme() {
+    const mode = settings.themeMode || 'system';
     const effectiveDark = resolvePopupDark();
     const effectiveSeed =
       settings.dynamicColor && pageState.dynamicSeedHex
         ? pageState.dynamicSeedHex
         : settings.seedColor;
 
-    const theme = MONET.generateTheme(effectiveSeed, {
-      dark: effectiveDark,
-      amoled: settings.amoledDark
+    // Emit dual-palette @media (prefers-color-scheme: dark) CSS so popup also flips at 0ms
+    const popupMode = mode === 'youtube' ? (pageState.nativeYoutubeDark ? 'dark' : 'light') : mode;
+    const built = MONET.buildDualPaletteCss(effectiveSeed, {
+      mode: popupMode,
+      amoled: settings.amoledDark,
+      scope: ':root'
     });
 
-    const rootStyle = document.documentElement.style;
-    for (const [k, v] of Object.entries(theme.cssVars)) {
-      rootStyle.setProperty(k, v);
+    if (!popupStyleEl) {
+      popupStyleEl = document.createElement('style');
+      popupStyleEl.id = 'ytmy-popup-vars';
+      document.head.appendChild(popupStyleEl);
     }
+    popupStyleEl.textContent = built.css;
 
-    els.liveColorDot.style.backgroundColor = theme.seedHex;
-    els.liveColorLabel.textContent = theme.seedHex.toUpperCase();
+    els.liveColorDot.style.backgroundColor = built.seedHex;
+    els.liveColorLabel.textContent = built.seedHex.toUpperCase();
     els.seedHexText.textContent = MONET.normalizeHex(settings.seedColor).toUpperCase();
 
     const modeLabels = {
-      system: '跟随系统实时同步',
-      youtube: '跟随 YouTube 外观',
+      system: `跟随系统 · ${effectiveDark ? '深色' : '浅色'}`,
+      youtube: `YouTube 外观 · ${effectiveDark ? '深色' : '浅色'}`,
       light: '固定浅色模式',
       dark: '固定深色模式'
     };
@@ -83,7 +90,7 @@
     } else if (settings.dynamicColor && pageState.isWatchPage && pageState.dynamicSeedHex) {
       els.liveStatusText.textContent = `莫奈取色 · ${effectiveDark ? '深色' : '浅色'}`;
     } else {
-      const modeText = modeLabels[settings.themeMode] || modeLabels.system;
+      const modeText = modeLabels[mode] || modeLabels.system;
       els.liveStatusText.textContent = effectiveDark && settings.amoledDark
         ? `${modeText} · AMOLED`
         : modeText;

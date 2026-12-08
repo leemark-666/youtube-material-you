@@ -177,6 +177,7 @@
       ];
 
       const tbody = document.getElementById('resultsBody');
+      const whiteRgb = { r: 255, g: 255, b: 255 };
       let passed = 0;
       let total = 0;
 
@@ -189,7 +190,10 @@
           const cContainer = MONET.contrastRatio(res.tokens.onPrimaryContainer, res.tokens.primaryContainer);
           const cSurface = MONET.contrastRatio(res.tokens.onSurface, res.tokens.surface);
           const cVariant = MONET.contrastRatio(res.tokens.onSurfaceVariant, res.tokens.surfaceContainer);
-          const ok = valuesOk && cPrimary >= 4.5 && cContainer >= 4.5 && cSurface >= 7.0 && cVariant >= 4.5;
+          const cPlayerMenu = MONET.contrastRatio(whiteRgb, res.tokens.playerScrim);
+          const dualSys = MONET.buildDualPaletteCss(s.hex, { mode: 'system', amoled: m.amoled });
+          const dualOk = dualSys.css.includes('@media (prefers-color-scheme: dark)') && !dualSys.css.includes('NaN');
+          const ok = valuesOk && dualOk && cPrimary >= 4.5 && cContainer >= 4.5 && cSurface >= 7.0 && cVariant >= 4.5 && cPlayerMenu >= 10.0;
           if (ok) passed++;
 
           const tr = document.createElement('tr');
@@ -198,7 +202,7 @@
             <td>${m.label}</td>
             <td>${cPrimary.toFixed(2)}:1</td>
             <td>${cContainer.toFixed(2)}:1</td>
-            <td>${cSurface.toFixed(2)}:1</td>
+            <td>${cSurface.toFixed(2)}:1 (Menu ${cPlayerMenu.toFixed(1)}:1)</td>
             <td class="${ok ? 'pass' : 'fail'}">${ok ? 'PASS' : 'FAIL'}</td>
           `;
           tbody.appendChild(tr);
@@ -207,7 +211,7 @@
 
       const allPass = passed === total;
       document.getElementById('summaryLine').textContent =
-        `自动断言完成：${passed} / ${total} 项通过（所有色板均无 NaN 且满足 WCAG AA/AAA 对比度）`;
+        `自动断言完成：${passed} / ${total} 项通过（含双色板 @media CSS 生成、WCAG AA/AAA 与播放器菜单 >= 10:1 对比度）`;
       const badge = document.getElementById('statusBadge');
       badge.textContent = allPass ? 'ALL PASS' : 'FAILED';
       document.documentElement.dataset.testResult = allPass ? 'PASS' : 'FAIL';

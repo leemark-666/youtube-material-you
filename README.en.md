@@ -6,9 +6,9 @@
 
 **Bring native Android 14–16 Material You design to YouTube Web**
 
-*Live Monet dynamic color, tonal surfaces, pill navigation, real-time Light/Dark sync & non-invasive M3 ripples.*
+*Live Monet dynamic color, 0ms pure-CSS system Light/Dark sync, pill navigation, tonal surfaces & non-invasive M3 ripples.*
 
-![Version](https://img.shields.io/badge/version-1.0.0--beta-4285F4?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-1.0.0-4285F4?style=for-the-badge)
 ![Manifest](https://img.shields.io/badge/Chrome-Manifest%20V3-34A853?style=for-the-badge&logo=googlechrome&logoColor=white)
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-6750A4?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-B35C1E?style=for-the-badge)
@@ -23,9 +23,7 @@
 
 **YouTube Material You** is a lightweight, zero-dependency, no-build Chrome (and Edge / Brave / Chromium) extension that refreshes desktop YouTube with the look and tactile feel of **Android 14–16 Material You**.
 
-Instead of breaking desktop ergonomics, it combines a pure-JavaScript **OKLCH Monet color engine** with modular **Material Design 3** stylesheets so YouTube feels clean, cohesive, and genuinely Pixel-native.
-
-> Currently in **v1.0.0 Public Beta** — core styling, dynamic thumbnail colors, and live Light/Dark syncing are ready to try. Issues, screenshots, and PRs are warmly welcome!
+Instead of disrupting desktop ergonomics, it combines a pure-JavaScript **OKLCH Monet color engine**, **0ms pure-CSS dual-palette OS theme sync**, and modular **Material Design 3** stylesheets so YouTube feels clean, instant, and genuinely Pixel-native.
 
 ---
 
@@ -33,21 +31,21 @@ Instead of breaking desktop ergonomics, it combines a pure-JavaScript **OKLCH Mo
 
 | Feature | Description |
 | --- | --- |
-| **Smart Hybrid Monet Dynamic Color** | On watch pages, extracts the dominant accent hue from the current video thumbnail in real time and generates full Material 3 Light & Dark tonal palettes in OKLCH (with WCAG ≥ 4.5:1 contrast safeguards). Home & search pages use your chosen Pixel preset or custom seed color. |
-| **Real-Time Light / Dark Sync (No Reload)** | Follows OS/browser `prefers-color-scheme` live without reloading YouTube, syncing both the page and popup simultaneously. Includes a 4-way selector (**System / YouTube / Light / Dark**) right in the popup. |
+| **Smart Hybrid Monet Dynamic Color** | Prefetches 2 KB thumbnails on `yt-navigate-start` before watch pages even finish loading, generating full Material 3 Light & Dark tonal palettes in OKLCH (with WCAG ≥ 4.5:1 contrast safeguards). Home & search pages use your chosen Pixel preset or custom seed color. |
+| **0ms Pure-CSS System Light / Dark Sync** | Injects both Light and `@media (prefers-color-scheme: dark)` Dark palettes simultaneously into the page and popup. When Windows / macOS flips Light ↔ Dark, YouTube switches on **Frame 0 in lockstep with Chrome UI** — zero JS delay, zero reload. Also includes a 4-way selector (**System / YouTube / Light / Dark**). |
 | **AMOLED Pure Black Mode** | Optional true-black base surface in dark mode while preserving clear M3 tonal card hierarchy. |
-| **Native Android 14–16 Polish** | Translucent masthead, pill search box, M3 Navigation Rail & Drawer pill active indicators, rounded video & comment cards, and two corner presets (**Standard 16px** / **Expressive 24px**). |
-| **Rounded Player & Ambient Glow** | Rounded player corners in normal/theater mode (auto-resetting to `0px` in fullscreen), subtle Monet ambient glow, and themed progress/scrubber bar. |
+| **Native Android 14–16 Polish** | Translucent masthead, auto-contrasting wordmark, pill search box, seamless chip-bar fade masks, M3 Navigation Rail & Drawer pill active indicators, channel headers, rounded video/comment cards, and two corner presets (**Standard 16px** / **Expressive 24px**). |
+| **Rounded Player & Ambient Glow** | Rounded player corners in normal/theater mode (auto-resetting to `0px` in fullscreen), Monet ambient glow, themed progress bar, and a Monet-tinted dark player settings scrim (>18:1 contrast in both Light and Dark modes). |
 | **Non-Invasive M3 Click Ripples** | Single delegated event listener with fixed clipped overlays — never mutates YouTube's Polymer DOM children. |
 | **Optional Declutter (Off by Default)** | Opt-in toggles in the popup to hide Shorts shelves/sidebar entries and homepage promo banners. |
-| **Zero-Build & Ultra-Light** | Pure Vanilla JS + modular CSS (~41 KB), atomic single-frame style injection, deduplicated state updates, and 2 KB thumbnail sampling. |
+| **Zero-Build & Ultra-Light** | Pure Vanilla JS + modular CSS, atomic single-write style injection, zero background-tab CPU polling, zero telemetry. |
 
 ---
 
 ## 🚀 Installation (Chrome / Edge / Brave)
 
 ### Option 1: Download Release Zip (Recommended)
-1. Download `yt-material-you-v1.0.0-beta.zip` from the **[Releases](../../releases)** page and extract it to a permanent folder.
+1. Download **`yt-material-you-v1.0.0.zip`** from the **[Releases](../../releases)** page and extract it to a permanent folder.
 2. Open `chrome://extensions/` (or `edge://extensions/`) and enable **Developer mode** in the top-right corner.
 3. Click **Load unpacked** and select the extracted folder.
 4. Open [YouTube](https://www.youtube.com/) — click the extension icon anytime to switch colors, modes, or toggles live with zero reloads.
@@ -68,19 +66,19 @@ youtube-material-you/
 ├── icons/                 # Anti-aliased Material You PNG icons (16/32/48/128px)
 ├── js/
 │   ├── defaults.js        # Default settings & 6 Pixel Monet seed presets
-│   ├── monet.js           # Pure-JS OKLCH M3 tonal generator + WCAG contrast guard
-│   ├── background.js      # MV3 Service Worker: 2 KB thumbnail hue quantization + LRU cache
+│   ├── monet.js           # Pure-JS OKLCH engine + dual-palette @media CSS builder + WCAG guard
+│   ├── background.js      # MV3 Service Worker: 2 KB thumbnail hue quantization + dedup + LRU cache
 │   ├── ripple.js          # Non-invasive delegated M3 click ripple engine
-│   └── content.js         # Live Light/Dark sync, SPA navigation & atomic style injection
+│   └── content.js         # 0ms dual-palette sync, yt-navigate-start prefetch & native dark alignment
 ├── styles/
-│   ├── tokens.css         # --m3-* to YouTube --yt-spec-* semantic mapping & scrollbars
-│   ├── layout.css         # Masthead, pill search & M3 Navigation Rail / Drawer
-│   ├── components.css     # Cards, filter chips, action pills, comments & dialogs
-│   ├── player.css         # Rounded player, Monet ambient glow & progress bar
-│   ├── motion.css         # Lightweight shell transitions & ripple animations
+│   ├── tokens.css         # Targeted YouTube theme-root --m3-* -> --yt-spec-* mappings & scrollbars
+│   ├── layout.css         # Masthead, wordmark, pill search, chip fade masks, M3 nav & channel headers
+│   ├── components.css     # Cards, channel grids, chips, action pills, comments & dialogs
+│   ├── player.css         # Rounded player, Monet ambient glow, progress bar & dark settings scrim
+│   ├── motion.css         # 0ms Light/Dark flip + Monet hue-shift glide & click ripple animations
 │   └── declutter.css      # Opt-in declutter rules (off by default)
-├── popup/                 # Android 15-styled popup UI (dynamically themed with Monet)
-└── tests/verify.html      # Standalone browser test page (30 WCAG assertions + ripple sandbox)
+├── popup/                 # Android 15-styled popup UI (also powered by 0ms dual-palette CSS)
+└── tests/verify.html      # Standalone browser test page (30 WCAG & player scrim assertions + ripple sandbox)
 ```
 
 ---
@@ -94,11 +92,11 @@ youtube-material-you/
 
 ---
 
-## 🧪 Known Beta Limitations & Roadmap (`v1.0.0-beta`)
+## 🗺️ Roadmap & Feedback
 
-- [ ] Because YouTube frequently rolls out A/B UI experiments, occasional subpages or newly rolled-out layouts may need additional selector coverage.
-- [ ] Minor styling overlaps with other third-party YouTube extensions may occur.
-- [ ] Planned improvements: channel banner color extraction, card density options, additional M3 Expressive motion polish, and multi-language popup localization.
+- [ ] Ongoing compatibility updates as YouTube rolls out A/B UI experiments
+- [ ] Channel banner dynamic color extraction & card density options
+- [ ] Multi-language popup localization (EN / ZH / JA, etc.)
 
 Found a visual glitch? Feel free to open an **[Issue](../../issues)** with a screenshot and URL!
 
