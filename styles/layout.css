@@ -52,38 +52,27 @@ html[data-ytmy-enabled="true"] ytd-searchbox #container.ytd-searchbox {
   border-radius: var(--m3-radius-pill) 0 0 var(--m3-radius-pill) !important;
   box-shadow: none !important;
   margin-left: 0 !important;
-}
-
-/* Unfocused: clean 18px left padding; Focused: 46px clearance for leading search icon */
-html[data-ytmy-enabled="true"] .ytSearchboxComponentInputBox:not(.ytSearchboxComponentInputBoxHasFocus) {
-  padding-left: 18px !important;
+  padding: 0 10px 0 20px !important;
 }
 
 html[data-ytmy-enabled="true"] .ytSearchboxComponentInputBox.ytSearchboxComponentInputBoxHasFocus {
-  padding-left: 46px !important;
   background-color: var(--m3-surface-container-highest) !important;
   border-color: var(--m3-primary) !important;
   box-shadow: none !important;
-}
-
-html[data-ytmy-enabled="true"] ytd-searchbox:not([has-focus]) #container.ytd-searchbox {
-  padding-left: 18px !important;
+  padding: 0 10px 0 20px !important;
 }
 
 html[data-ytmy-enabled="true"] ytd-searchbox[has-focus] #container.ytd-searchbox {
   background-color: var(--m3-surface-container-highest) !important;
   border-color: var(--m3-primary) !important;
   box-shadow: 0 0 0 3px var(--m3-primary-tint-14) !important;
+  padding: 0 10px 0 20px !important;
 }
 
-/* Leading Magnifying Glass & Clear Query Button inside Focused Search Box */
-html[data-ytmy-enabled="true"] .ytSearchboxComponentInnerSearchIcon {
-  color: var(--m3-primary) !important;
-  fill: var(--m3-primary) !important;
-  left: 16px !important;
-  display: flex !important;
-  align-items: center !important;
-  pointer-events: none !important;
+/* Hide redundant focus-pop-in leading magnifying glass (right search button already exists; eliminates jump & icon clash) */
+html[data-ytmy-enabled="true"] .ytSearchboxComponentInnerSearchIcon,
+html[data-ytmy-enabled="true"] ytd-searchbox #search-icon.ytd-searchbox {
+  display: none !important;
 }
 
 html[data-ytmy-enabled="true"] .ytSearchboxComponentClearButton {
@@ -113,7 +102,7 @@ html[data-ytmy-enabled="true"] .ytSearchboxComponentSearchButton,
 html[data-ytmy-enabled="true"] #search-icon-legacy.ytd-searchbox {
   background-color: var(--m3-surface-container-highest) !important;
   border: 1.5px solid transparent !important;
-  border-left: 1px solid var(--m3-outline-variant) !important;
+  border-left: 1px solid rgba(var(--m3-on-surface-rgb), 0.12) !important;
   border-radius: 0 var(--m3-radius-pill) var(--m3-radius-pill) 0 !important;
   color: var(--m3-on-surface) !important;
 }
