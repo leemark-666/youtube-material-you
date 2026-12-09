@@ -58,6 +58,16 @@ html[data-ytmy-enabled="true"] ytd-comment-view-model #content-text {
     transform 160ms var(--m3-ease-emphasized);
 }
 
+/* Smooth Thumbnail Hover Zoom & Avatar Ring Accent */
+html[data-ytmy-enabled="true"] ytd-rich-item-renderer #content.ytd-rich-item-renderer img.ytCoreImageHost,
+html[data-ytmy-enabled="true"] ytd-grid-video-renderer img.ytCoreImageHost {
+  transition: transform 320ms var(--m3-ease-emphasized);
+}
+
+html[data-ytmy-enabled="true"] yt-avatar-shape .ytSpecAvatarShapeHost {
+  transition: box-shadow 220ms var(--m3-ease-emphasized);
+}
+
 /* Tactile Press Micro-Scale on Buttons & Chips */
 html[data-ytmy-enabled="true"] yt-chip-cloud-chip-renderer:active,
 html[data-ytmy-enabled="true"] .ytChipShapeChip:active,

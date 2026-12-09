@@ -155,6 +155,7 @@
         root.removeAttribute('data-ytmy-enabled');
         root.removeAttribute('data-ytmy-mode');
         root.removeAttribute('data-ytmy-roundness');
+        root.removeAttribute('data-ytmy-surface');
         root.removeAttribute('data-ytmy-glow');
         root.removeAttribute('data-ytmy-hide-shorts');
         root.removeAttribute('data-ytmy-hide-promos');
@@ -167,9 +168,11 @@
     }
 
     const mode = s.themeMode || 'system';
+    const surfaceStyle = s.surfaceStyle === 'glass' ? 'glass' : 'tonal';
     const attrSig = [
       mode,
       s.roundness,
+      surfaceStyle,
       s.ambientGlow ? '1' : '0',
       s.hideShorts ? '1' : '0',
       s.hidePromos ? '1' : '0',
@@ -180,6 +183,7 @@
       root.setAttribute('data-ytmy-enabled', 'true');
       root.setAttribute('data-ytmy-mode', mode);
       root.setAttribute('data-ytmy-roundness', s.roundness === 'expressive' ? 'expressive' : 'standard');
+      root.setAttribute('data-ytmy-surface', surfaceStyle);
       root.setAttribute('data-ytmy-glow', s.ambientGlow ? 'true' : 'false');
       root.setAttribute('data-ytmy-hide-shorts', s.hideShorts ? 'true' : 'false');
       root.setAttribute('data-ytmy-hide-promos', s.hidePromos ? 'true' : 'false');

@@ -8,7 +8,7 @@
 
 *Bring native Android 14–16 Material You (Monet dynamic color, 0ms system Light/Dark sync, pill navigation & M3 ripples) to YouTube Web.*
 
-![Version](https://img.shields.io/badge/version-1.1.1-4285F4?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-2.0.0-4285F4?style=for-the-badge)
 ![Manifest](https://img.shields.io/badge/Chrome-Manifest%20V3-34A853?style=for-the-badge&logo=googlechrome&logoColor=white)
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-6750A4?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-B35C1E?style=for-the-badge)
@@ -32,8 +32,10 @@
 | **莫奈（Monet）智能混合取色** | 播放页通过 `yt-navigate-start` 提前预取 2 KB 封面主色，基于 OKLCH 感知色彩空间生成完整 Material 3 深/浅色色阶（内置 WCAG ≥ 4.5:1 对比度兜底）；首页与搜索页使用选定的 Pixel 预设色或自定义种子色。 |
 | **0ms 纯 CSS 系统深浅色同步** | 一次性向页面与弹窗同时注入浅色与 `@media (prefers-color-scheme: dark)` 深色双色板；切换 Windows / macOS 深浅色时，**无需等待 JS、无需刷新页面、零慢半拍**，与 Chrome 浏览器框架同帧瞬时变色，并支持 **跟随系统 / YouTube / 浅色 / 深色** 4 档自由切换。 |
 | **AMOLED 纯黑模式** | 深色模式下可一键开启纯黑底层表面，同时保留清晰的 M3 卡片分层层次。 |
-| **Android 14–16 视觉细节** | 轻量毛玻璃顶栏、自适应顶栏 Wordmark、胶囊搜索框、无缝渐变分类条、侧边 Navigation Rail / Drawer 胶囊高亮、频道页与大圆角卡片/评论区，支持标准（`16px`）与超圆润（`24px`）两档圆角。 |
-| **播放器美化与环境光晕** | 常规/影院模式圆角播放器（全屏自动恢复直角）、莫奈主题色环境光晕、进度条主题色同步，以及在浅/深色下均保持 >18:1 高对比度的莫奈暗色播放器设置菜单。 |
+| **Material You Pro 控制台弹窗** | 采用 Android 16 Quick Settings 2×2 快捷磁贴 + 顶部实时 YouTube 迷你预览舞台，切换色卡、圆角、光晕或质感立即预览，点击色号即可复制 Hex。 |
+| **莫奈色调 & 液态玻璃双质感** | 除标准 Material 3 莫奈色调表面外，新增可选 **液态玻璃（Liquid Glass）** 模式，为顶栏、侧边栏、卡片与弹窗赋予通透毛玻璃与高光描边。 |
+| **Android 14–16 视觉细节** | 轻量毛玻璃顶栏、自适应顶栏 Wordmark、纯净胶囊搜索框、无缝渐变分类条、侧边 Navigation Rail / Drawer 胶囊高亮、卡片悬停微缩放与头像主题描边，支持标准与超圆润两档圆角。 |
+| **电影级播放器光晕与高对比菜单** | 常规/影院模式圆角播放器（全屏自动恢复直角）、三层莫奈主题色电影光晕、进度条与缓冲条主题色同步，以及在浅/深色下均保持 >18:1 高对比度的暗色播放器设置菜单。 |
 | **非侵入式 M3 点击水波纹** | 单一事件委托 + 固定裁切层实现，绝不篡改 YouTube Polymer 组件树，按钮、导航项与卡片点击皆有柔和波纹反馈。 |
 | **可选轻净化（默认关闭）** | 弹窗内可按需一键隐藏 Shorts 货架/入口与首页推广横幅，默认保持 YouTube 完整内容。 |
 | **零构建 · 极速轻量** | 纯 Vanilla JS + 模块化 CSS，单帧原子样式注入、背景标签页零轮询开销、零遥测、零数据上传。 |
@@ -43,7 +45,7 @@
 ## 🚀 安装方法（Chrome / Edge / Brave）
 
 ### 方式一：下载正式版 Release 压缩包（推荐）
-1. 前往本仓库右侧的 **[Releases](../../releases)** 页面，下载 **`yt-material-you-v1.1.1.zip`** 并解压到本地固定文件夹。
+1. 前往本仓库右侧的 **[Releases](../../releases)** 页面，下载 **`yt-material-you-v2.0.0.zip`** 并解压到本地固定文件夹。
 2. 在浏览器地址栏输入 `chrome://extensions/`（Edge 为 `edge://extensions/`），开启右上角 **开发者模式**。
 3. 点击 **加载已解压的扩展程序**，选择解压后的文件夹即可。
 4. 打开 [YouTube](https://www.youtube.com/) 即可自动生效；点击浏览器右上角扩展图标可实时调色与切换所有选项（无需刷新页面）。

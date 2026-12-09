@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "YouTube Material You",
-  "version": "1.1.1",
-  "description": "将 YouTube 网页版重塑为 Android 14–16 原生 Material You 风格：莫奈动态取色、0ms 系统深浅色同步、胶囊导航、大圆角卡片、水波纹动效与 AMOLED 纯黑支持。",
+  "version": "2.0.0",
+  "description": "将 YouTube 网页版重塑为 Android 14–16 原生 Material You 质感：莫奈动态取色、0ms 系统深浅色同步、Android 16 快捷磁贴与实时预览弹窗、莫奈/液态玻璃双质感、点击水波纹与电影级光晕。",
   "permissions": [
     "storage"
   ],

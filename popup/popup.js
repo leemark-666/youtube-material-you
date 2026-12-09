@@ -20,28 +20,36 @@
   };
 
   const els = {
+    appRoot: document.getElementById('appRoot'),
     enabledToggle: document.getElementById('enabledToggle'),
-    dynamicColorToggle: document.getElementById('dynamicColorToggle'),
-    amoledDarkToggle: document.getElementById('amoledDarkToggle'),
-    rippleToggle: document.getElementById('rippleToggle'),
-    ambientGlowToggle: document.getElementById('ambientGlowToggle'),
-    hideShortsToggle: document.getElementById('hideShortsToggle'),
-    hidePromosToggle: document.getElementById('hidePromosToggle'),
+    previewStage: document.getElementById('previewStage'),
+    dynamicColorTile: document.getElementById('dynamicColorTile'),
+    amoledDarkTile: document.getElementById('amoledDarkTile'),
+    ambientGlowTile: document.getElementById('ambientGlowTile'),
+    rippleTile: document.getElementById('rippleTile'),
+    hideShortsChip: document.getElementById('hideShortsChip'),
+    hidePromosChip: document.getElementById('hidePromosChip'),
     controlsContainer: document.getElementById('controlsContainer'),
     swatchGrid: document.getElementById('swatchGrid'),
     seedHexText: document.getElementById('seedHexText'),
     liveStatusText: document.getElementById('liveStatusText'),
+    liveColorChip: document.getElementById('liveColorChip'),
     liveColorDot: document.getElementById('liveColorDot'),
     liveColorLabel: document.getElementById('liveColorLabel'),
+    copyToast: document.getElementById('copyToast'),
     resetBtn: document.getElementById('resetBtn'),
+    resetBtnText: document.getElementById('resetBtnText'),
     themeModeButtons: Array.from(document.querySelectorAll('.theme-mode-btn')),
-    roundnessButtons: Array.from(document.querySelectorAll('.roundness-btn'))
+    roundnessButtons: Array.from(document.querySelectorAll('.roundness-btn')),
+    surfaceStyleButtons: Array.from(document.querySelectorAll('.surface-style-btn'))
   };
 
   let customColorInput = null;
   let storageDebounceTimer = 0;
   let broadcastRaf = 0;
   let popupStyleEl = null;
+  let copyTimer = 0;
+  let resetTimer = 0;
 
   function resolvePopupDark() {
     const mode = settings.themeMode || 'system';
@@ -80,7 +88,7 @@
 
     const modeLabels = {
       system: `跟随系统 · ${effectiveDark ? '深色' : '浅色'}`,
-      youtube: `YouTube 外观 · ${effectiveDark ? '深色' : '浅色'}`,
+      youtube: `YouTube · ${effectiveDark ? '深色' : '浅色'}`,
       light: '固定浅色模式',
       dark: '固定深色模式'
     };
@@ -88,13 +96,46 @@
     if (!settings.enabled) {
       els.liveStatusText.textContent = '已暂停美化 · 原生模式';
     } else if (settings.dynamicColor && pageState.isWatchPage && pageState.dynamicSeedHex) {
-      els.liveStatusText.textContent = `莫奈取色 · ${effectiveDark ? '深色' : '浅色'}`;
+      els.liveStatusText.textContent = `封面取色中 · ${effectiveDark ? '深色' : '浅色'}`;
     } else {
       const modeText = modeLabels[mode] || modeLabels.system;
       els.liveStatusText.textContent = effectiveDark && settings.amoledDark
         ? `${modeText} · AMOLED`
         : modeText;
     }
+  }
+
+  function createCheckSvg() {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', '9');
+    svg.setAttribute('height', '9');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '3.2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', 'M20 6 9 17l-5-5');
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function createPlusSvg() {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', '14');
+    svg.setAttribute('height', '14');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2.2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', 'M12 5v14M5 12h14');
+    svg.appendChild(path);
+    return svg;
   }
 
   function renderSwatches() {
@@ -129,7 +170,7 @@
 
       const check = document.createElement('span');
       check.className = 'swatch-check';
-      check.textContent = '✓';
+      check.appendChild(createCheckSvg());
 
       btn.append(pie, check);
       btn.addEventListener('click', () => {
@@ -146,7 +187,7 @@
 
     const inner = document.createElement('span');
     inner.className = 'custom-picker-inner';
-    inner.textContent = '+';
+    inner.appendChild(createPlusSvg());
 
     customColorInput = document.createElement('input');
     customColorInput.type = 'color';
@@ -163,23 +204,54 @@
     els.swatchGrid.appendChild(customWrap);
   }
 
-  function syncUi() {
-    els.enabledToggle.checked = Boolean(settings.enabled);
-    els.dynamicColorToggle.checked = Boolean(settings.dynamicColor);
-    els.amoledDarkToggle.checked = Boolean(settings.amoledDark);
-    els.rippleToggle.checked = Boolean(settings.rippleEnabled);
-    els.ambientGlowToggle.checked = Boolean(settings.ambientGlow);
-    els.hideShortsToggle.checked = Boolean(settings.hideShorts);
-    els.hidePromosToggle.checked = Boolean(settings.hidePromos);
+  function syncTileState(tileEl, active) {
+    const isOn = Boolean(active);
+    tileEl.classList.toggle('is-active', isOn);
+    tileEl.setAttribute('aria-checked', String(isOn));
+    const stateLabel = tileEl.querySelector('.qs-state');
+    if (stateLabel) {
+      stateLabel.textContent = isOn ? '已开启' : '已关闭';
+    }
+  }
 
-    els.controlsContainer.classList.toggle('is-disabled', !settings.enabled);
+  function syncChipState(chipEl, active) {
+    const isOn = Boolean(active);
+    chipEl.classList.toggle('is-active', isOn);
+    chipEl.setAttribute('aria-checked', String(isOn));
+  }
+
+  function syncUi() {
+    const enabled = Boolean(settings.enabled);
+    const surfaceStyle = settings.surfaceStyle === 'glass' ? 'glass' : 'tonal';
+    const roundness = settings.roundness === 'expressive' ? 'expressive' : 'standard';
+
+    els.enabledToggle.checked = enabled;
+    els.appRoot.classList.toggle('is-master-off', !enabled);
+    els.appRoot.classList.toggle('is-glass', surfaceStyle === 'glass');
+    els.controlsContainer.classList.toggle('is-disabled', !enabled);
+
+    els.previewStage.setAttribute('data-roundness', roundness);
+    els.previewStage.setAttribute('data-glow', settings.ambientGlow ? 'true' : 'false');
+    els.previewStage.setAttribute('data-surface', surfaceStyle);
+
+    syncTileState(els.dynamicColorTile, settings.dynamicColor);
+    syncTileState(els.amoledDarkTile, settings.amoledDark);
+    syncTileState(els.ambientGlowTile, settings.ambientGlow);
+    syncTileState(els.rippleTile, settings.rippleEnabled);
+
+    syncChipState(els.hideShortsChip, settings.hideShorts);
+    syncChipState(els.hidePromosChip, settings.hidePromos);
 
     for (const btn of els.themeModeButtons) {
       btn.classList.toggle('is-active', btn.dataset.themeMode === (settings.themeMode || 'system'));
     }
 
     for (const btn of els.roundnessButtons) {
-      btn.classList.toggle('is-active', btn.dataset.roundness === settings.roundness);
+      btn.classList.toggle('is-active', btn.dataset.roundness === roundness);
+    }
+
+    for (const btn of els.surfaceStyleButtons) {
+      btn.classList.toggle('is-active', btn.dataset.surfaceStyle === surfaceStyle);
     }
 
     const activeSeed = MONET.normalizeHex(settings.seedColor);
@@ -205,7 +277,6 @@
           tab.id,
           { type: 'YTMY_SETTINGS_UPDATE', settings: nextSettings },
           () => {
-            // Ignore tabs where content script is not yet injected
             void chrome.runtime.lastError;
           }
         );
@@ -263,12 +334,14 @@
 
   function bindEvents() {
     els.enabledToggle.addEventListener('change', (e) => updateSettings({ enabled: e.target.checked }));
-    els.dynamicColorToggle.addEventListener('change', (e) => updateSettings({ dynamicColor: e.target.checked }));
-    els.amoledDarkToggle.addEventListener('change', (e) => updateSettings({ amoledDark: e.target.checked }));
-    els.rippleToggle.addEventListener('change', (e) => updateSettings({ rippleEnabled: e.target.checked }));
-    els.ambientGlowToggle.addEventListener('change', (e) => updateSettings({ ambientGlow: e.target.checked }));
-    els.hideShortsToggle.addEventListener('change', (e) => updateSettings({ hideShorts: e.target.checked }));
-    els.hidePromosToggle.addEventListener('change', (e) => updateSettings({ hidePromos: e.target.checked }));
+
+    els.dynamicColorTile.addEventListener('click', () => updateSettings({ dynamicColor: !settings.dynamicColor }));
+    els.amoledDarkTile.addEventListener('click', () => updateSettings({ amoledDark: !settings.amoledDark }));
+    els.ambientGlowTile.addEventListener('click', () => updateSettings({ ambientGlow: !settings.ambientGlow }));
+    els.rippleTile.addEventListener('click', () => updateSettings({ rippleEnabled: !settings.rippleEnabled }));
+
+    els.hideShortsChip.addEventListener('click', () => updateSettings({ hideShorts: !settings.hideShorts }));
+    els.hidePromosChip.addEventListener('click', () => updateSettings({ hidePromos: !settings.hidePromos }));
 
     for (const btn of els.themeModeButtons) {
       btn.addEventListener('click', () => {
@@ -281,6 +354,27 @@
         updateSettings({ roundness: btn.dataset.roundness });
       });
     }
+
+    for (const btn of els.surfaceStyleButtons) {
+      btn.addEventListener('click', () => {
+        updateSettings({ surfaceStyle: btn.dataset.surfaceStyle });
+      });
+    }
+
+    els.liveColorChip.addEventListener('click', async () => {
+      const hex = els.liveColorLabel.textContent || '#4285F4';
+      try {
+        await navigator.clipboard.writeText(hex);
+        els.copyToast.textContent = '已复制';
+        if (copyTimer) window.clearTimeout(copyTimer);
+        copyTimer = window.setTimeout(() => {
+          els.copyToast.textContent = '';
+          copyTimer = 0;
+        }, 1400);
+      } catch (_err) {
+        // ignore clipboard permission issues
+      }
+    });
 
     if (systemDarkMq) {
       const onSystemThemeChange = (e) => {
@@ -296,6 +390,12 @@
 
     els.resetBtn.addEventListener('click', () => {
       updateSettings({ ...DEFAULTS });
+      els.resetBtnText.textContent = '已恢复';
+      if (resetTimer) window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        els.resetBtnText.textContent = '恢复默认';
+        resetTimer = 0;
+      }, 1400);
     });
   }
 

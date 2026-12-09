@@ -5,10 +5,19 @@
 /* Translucent M3 Top App Bar (Masthead — single lightweight blur layer) */
 html[data-ytmy-enabled="true"] ytd-masthead #background.ytd-masthead,
 html[data-ytmy-enabled="true"] #masthead-container.ytd-app ytd-masthead {
-  background-color: rgba(var(--m3-surface-rgb), 0.90) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
+  background-color: rgba(var(--m3-surface-rgb), 0.86) !important;
+  backdrop-filter: blur(16px) saturate(1.3) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.3) !important;
   border-bottom: 1px solid var(--m3-card-border) !important;
+}
+
+/* Liquid Glass Surface Mode: Deeper frosted translucency + subtle specular rim */
+html[data-ytmy-enabled="true"][data-ytmy-surface="glass"] ytd-masthead #background.ytd-masthead,
+html[data-ytmy-enabled="true"][data-ytmy-surface="glass"] #masthead-container.ytd-app ytd-masthead {
+  background-color: rgba(var(--m3-surface-rgb), 0.72) !important;
+  backdrop-filter: blur(22px) saturate(1.55) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.55) !important;
+  box-shadow: inset 0 -1px 0 rgba(var(--m3-on-surface-rgb), 0.08) !important;
 }
 
 html[data-ytmy-enabled="true"] #frosted-glass.with-chipbar.ytd-app,
@@ -153,15 +162,17 @@ html[data-ytmy-enabled="true"] #voice-search-button.ytd-masthead:hover {
   background-color: var(--m3-secondary-container) !important;
 }
 
-/* Search Suggestions Dropdown (M3 Elevated Card + Pill Rows) */
+/* Search Suggestions Dropdown (Floating M3 Expressive Sheet) */
 html[data-ytmy-enabled="true"] .ytSearchboxComponentSuggestionsContainer,
 html[data-ytmy-enabled="true"] .sbdd_b,
 html[data-ytmy-enabled="true"] .sbsb_a {
   background-color: var(--m3-surface-container-high) !important;
   color: var(--m3-on-surface) !important;
   border: 1px solid var(--m3-outline-variant) !important;
-  border-radius: var(--m3-radius-lg) !important;
+  border-radius: var(--m3-radius-xl) !important;
   box-shadow: var(--m3-elev-3) !important;
+  backdrop-filter: blur(18px) saturate(1.25) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.25) !important;
   overflow: hidden !important;
   margin-top: 8px !important;
   padding: 6px 0 !important;
@@ -207,6 +218,23 @@ html[data-ytmy-enabled="true"] ytd-guide-renderer,
 html[data-ytmy-enabled="true"] #contentContainer.tp-yt-app-drawer {
   background-color: var(--m3-surface-container-low) !important;
   border-right: 1px solid var(--m3-card-border) !important;
+}
+
+html[data-ytmy-enabled="true"][data-ytmy-surface="glass"] #guide-content.ytd-app,
+html[data-ytmy-enabled="true"][data-ytmy-surface="glass"] ytd-guide-renderer,
+html[data-ytmy-enabled="true"][data-ytmy-surface="glass"] #contentContainer.tp-yt-app-drawer,
+html[data-ytmy-enabled="true"][data-ytmy-surface="glass"] ytd-mini-guide-renderer {
+  background-color: rgba(var(--m3-surface-low-rgb), 0.78) !important;
+  backdrop-filter: blur(18px) saturate(1.35) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.35) !important;
+}
+
+/* M3 Sidebar Section Headers */
+html[data-ytmy-enabled="true"] ytd-guide-section-renderer #guide-section-title,
+html[data-ytmy-enabled="true"] ytd-guide-collapsible-section-entry-renderer #header-entry .title {
+  color: var(--m3-primary) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.025em;
 }
 
 html[data-ytmy-enabled="true"] ytd-guide-entry-renderer {
@@ -270,8 +298,14 @@ html[data-ytmy-enabled="true"] ytd-mini-guide-entry-renderer:hover {
 
 /* Chip Bar Container & Seamless Arrow Fade Masks (no white/black box mismatch) */
 html[data-ytmy-enabled="true"] ytd-feed-filter-chip-bar-renderer #chips-wrapper.ytd-feed-filter-chip-bar-renderer {
-  background-color: rgba(var(--m3-surface-rgb), 0.96) !important;
+  background-color: rgba(var(--m3-surface-rgb), 0.94) !important;
   border-bottom: 1px solid var(--m3-card-border) !important;
+}
+
+html[data-ytmy-enabled="true"][data-ytmy-surface="glass"] ytd-feed-filter-chip-bar-renderer #chips-wrapper.ytd-feed-filter-chip-bar-renderer {
+  background-color: rgba(var(--m3-surface-rgb), 0.74) !important;
+  backdrop-filter: blur(16px) saturate(1.35) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.35) !important;
 }
 
 html[data-ytmy-enabled="true"] ytd-feed-filter-chip-bar-renderer #left-arrow-button.ytd-feed-filter-chip-bar-renderer,
