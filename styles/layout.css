@@ -69,10 +69,32 @@ html[data-ytmy-enabled="true"] ytd-searchbox[has-focus] #container.ytd-searchbox
   padding: 0 10px 0 20px !important;
 }
 
-/* Hide redundant focus-pop-in leading magnifying glass (right search button already exists; eliminates jump & icon clash) */
+/* Hide ANY redundant focus-pop-in leading icon inside search form (immune to specificity / class tweaks) */
+html[data-ytmy-enabled="true"] ytd-masthead #center yt-searchbox .ytSearchboxComponentInputBox .ytSearchboxComponentSearchForm .ytSearchboxComponentInnerSearchIcon,
+html[data-ytmy-enabled="true"] ytd-masthead #center yt-searchbox .ytSearchboxComponentSearchForm > :not(input),
+html[data-ytmy-enabled="true"] .ytSearchboxComponentInputBoxHasFocus .ytSearchboxComponentInnerSearchIcon,
 html[data-ytmy-enabled="true"] .ytSearchboxComponentInnerSearchIcon,
-html[data-ytmy-enabled="true"] ytd-searchbox #search-icon.ytd-searchbox {
+html[data-ytmy-enabled="true"] .ytSearchboxComponentInnerSearchIcon *,
+html[data-ytmy-enabled="true"] ytd-searchbox #search-icon.ytd-searchbox,
+html[data-ytmy-enabled="true"] ytd-searchbox #search-icon-container.ytd-searchbox {
   display: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+html[data-ytmy-enabled="true"] ytd-masthead #center yt-searchbox .ytSearchboxComponentSearchForm {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 html[data-ytmy-enabled="true"] .ytSearchboxComponentClearButton {
@@ -91,6 +113,7 @@ html[data-ytmy-enabled="true"] ytd-searchbox input#search {
   caret-color: var(--m3-primary) !important;
   margin-left: 0 !important;
   padding-left: 0 !important;
+  outline: none !important;
 }
 
 html[data-ytmy-enabled="true"] .ytSearchboxComponentInput::placeholder,
