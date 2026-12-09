@@ -35,31 +35,78 @@ html[data-ytmy-enabled="true"] ytd-topbar-logo-renderer g[id*="youtube-paths"] p
 }
 
 /* M3 Pill Search Bar (Modern yt-searchbox + Classic ytd-searchbox) */
+html[data-ytmy-enabled="true"] .ytSearchboxComponentInputContainer {
+  border-radius: var(--m3-radius-pill) !important;
+  transition: box-shadow 220ms var(--m3-ease-emphasized);
+}
+
+html[data-ytmy-enabled="true"] .ytSearchboxComponentInputContainer.ytSearchboxComponentInputContainerIsFocused {
+  box-shadow: 0 0 0 3px var(--m3-primary-tint-14) !important;
+}
+
 html[data-ytmy-enabled="true"] .ytSearchboxComponentInputBox,
 html[data-ytmy-enabled="true"] ytd-searchbox #container.ytd-searchbox {
   background-color: var(--m3-surface-container-high) !important;
   border: 1.5px solid transparent !important;
+  border-right: none !important;
   border-radius: var(--m3-radius-pill) 0 0 var(--m3-radius-pill) !important;
   box-shadow: none !important;
+  margin-left: 0 !important;
+}
+
+/* Unfocused: clean 18px left padding; Focused: 46px clearance for leading search icon */
+html[data-ytmy-enabled="true"] .ytSearchboxComponentInputBox:not(.ytSearchboxComponentInputBoxHasFocus) {
   padding-left: 18px !important;
+}
+
+html[data-ytmy-enabled="true"] .ytSearchboxComponentInputBox.ytSearchboxComponentInputBoxHasFocus {
+  padding-left: 46px !important;
+  background-color: var(--m3-surface-container-highest) !important;
+  border-color: var(--m3-primary) !important;
+  box-shadow: none !important;
+}
+
+html[data-ytmy-enabled="true"] ytd-searchbox:not([has-focus]) #container.ytd-searchbox {
+  padding-left: 18px !important;
+}
+
+html[data-ytmy-enabled="true"] ytd-searchbox[has-focus] #container.ytd-searchbox {
+  background-color: var(--m3-surface-container-highest) !important;
+  border-color: var(--m3-primary) !important;
+  box-shadow: 0 0 0 3px var(--m3-primary-tint-14) !important;
+}
+
+/* Leading Magnifying Glass & Clear Query Button inside Focused Search Box */
+html[data-ytmy-enabled="true"] .ytSearchboxComponentInnerSearchIcon {
+  color: var(--m3-primary) !important;
+  fill: var(--m3-primary) !important;
+  left: 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  pointer-events: none !important;
+}
+
+html[data-ytmy-enabled="true"] .ytSearchboxComponentClearButton {
+  color: var(--m3-on-surface-variant) !important;
+  border-radius: var(--m3-radius-pill) !important;
+}
+
+html[data-ytmy-enabled="true"] .ytSearchboxComponentClearButton:hover {
+  background-color: var(--m3-state-hover) !important;
+  color: var(--m3-on-surface) !important;
 }
 
 html[data-ytmy-enabled="true"] .ytSearchboxComponentInput,
 html[data-ytmy-enabled="true"] ytd-searchbox input#search {
   color: var(--m3-on-surface) !important;
   caret-color: var(--m3-primary) !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
 }
 
 html[data-ytmy-enabled="true"] .ytSearchboxComponentInput::placeholder,
 html[data-ytmy-enabled="true"] ytd-searchbox input#search::placeholder {
   color: var(--m3-on-surface-variant) !important;
-}
-
-html[data-ytmy-enabled="true"] .ytSearchboxComponentInputBoxHasFocus,
-html[data-ytmy-enabled="true"] ytd-searchbox[has-focus] #container.ytd-searchbox {
-  background-color: var(--m3-surface-container-highest) !important;
-  border-color: var(--m3-primary) !important;
-  box-shadow: 0 0 0 3px var(--m3-primary-tint-14) !important;
 }
 
 html[data-ytmy-enabled="true"] .ytSearchboxComponentSearchButton,
@@ -69,6 +116,12 @@ html[data-ytmy-enabled="true"] #search-icon-legacy.ytd-searchbox {
   border-left: 1px solid var(--m3-outline-variant) !important;
   border-radius: 0 var(--m3-radius-pill) var(--m3-radius-pill) 0 !important;
   color: var(--m3-on-surface) !important;
+}
+
+html[data-ytmy-enabled="true"] .ytSearchboxComponentInputContainerIsFocused .ytSearchboxComponentSearchButton {
+  border-top-color: var(--m3-primary) !important;
+  border-right-color: var(--m3-primary) !important;
+  border-bottom-color: var(--m3-primary) !important;
 }
 
 html[data-ytmy-enabled="true"] .ytSearchboxComponentSearchButton:hover,
@@ -88,7 +141,7 @@ html[data-ytmy-enabled="true"] #voice-search-button.ytd-masthead:hover {
   background-color: var(--m3-secondary-container) !important;
 }
 
-/* Search Suggestions Dropdown (M3 Elevated Card) */
+/* Search Suggestions Dropdown (M3 Elevated Card + Pill Rows) */
 html[data-ytmy-enabled="true"] .ytSearchboxComponentSuggestionsContainer,
 html[data-ytmy-enabled="true"] .sbdd_b,
 html[data-ytmy-enabled="true"] .sbsb_a {
@@ -99,17 +152,41 @@ html[data-ytmy-enabled="true"] .sbsb_a {
   box-shadow: var(--m3-elev-3) !important;
   overflow: hidden !important;
   margin-top: 8px !important;
+  padding: 6px 0 !important;
+}
+
+html[data-ytmy-enabled="true"] .ytSuggestionComponentSuggestion {
+  border-radius: var(--m3-radius-sm) !important;
+  margin: 1px 6px !important;
 }
 
 html[data-ytmy-enabled="true"] .ytSuggestionComponentSuggestion,
+html[data-ytmy-enabled="true"] .ytSuggestionComponentText,
+html[data-ytmy-enabled="true"] .ytSuggestionComponentBold,
 html[data-ytmy-enabled="true"] .sbsb_c {
   color: var(--m3-on-surface) !important;
 }
 
+html[data-ytmy-enabled="true"] .ytSuggestionComponentIcon {
+  color: var(--m3-on-surface-variant) !important;
+}
+
 html[data-ytmy-enabled="true"] .ytSuggestionComponentSuggestion:hover,
+html[data-ytmy-enabled="true"] .ytSuggestionComponentSuggestionSelected,
 html[data-ytmy-enabled="true"] .sbsb_d {
   background-color: var(--m3-secondary-container) !important;
   color: var(--m3-on-secondary-container) !important;
+}
+
+html[data-ytmy-enabled="true"] .ytSuggestionComponentSuggestion:hover .ytSuggestionComponentText,
+html[data-ytmy-enabled="true"] .ytSuggestionComponentSuggestion:hover .ytSuggestionComponentBold,
+html[data-ytmy-enabled="true"] .ytSuggestionComponentSuggestion:hover .ytSuggestionComponentIcon,
+html[data-ytmy-enabled="true"] .ytSuggestionComponentSuggestionSelected .ytSuggestionComponentText {
+  color: var(--m3-on-secondary-container) !important;
+}
+
+html[data-ytmy-enabled="true"] .ytSearchboxComponentSuggestionsContainerFooterGradient {
+  display: none !important;
 }
 
 /* M3 Navigation Drawer (Expanded Left Guide & Watch Overlay Drawer) */

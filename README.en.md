@@ -8,7 +8,7 @@
 
 *Live Monet dynamic color, 0ms pure-CSS system Light/Dark sync, pill navigation, tonal surfaces & non-invasive M3 ripples.*
 
-![Version](https://img.shields.io/badge/version-1.0.0-4285F4?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-1.1.0-4285F4?style=for-the-badge)
 ![Manifest](https://img.shields.io/badge/Chrome-Manifest%20V3-34A853?style=for-the-badge&logo=googlechrome&logoColor=white)
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-6750A4?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-B35C1E?style=for-the-badge)
@@ -45,7 +45,7 @@ Instead of disrupting desktop ergonomics, it combines a pure-JavaScript **OKLCH 
 ## 🚀 Installation (Chrome / Edge / Brave)
 
 ### Option 1: Download Release Zip (Recommended)
-1. Download **`yt-material-you-v1.0.0.zip`** from the **[Releases](../../releases)** page and extract it to a permanent folder.
+1. Download **`yt-material-you-v1.1.0.zip`** from the **[Releases](../../releases)** page and extract it to a permanent folder.
 2. Open `chrome://extensions/` (or `edge://extensions/`) and enable **Developer mode** in the top-right corner.
 3. Click **Load unpacked** and select the extracted folder.
 4. Open [YouTube](https://www.youtube.com/) — click the extension icon anytime to switch colors, modes, or toggles live with zero reloads.

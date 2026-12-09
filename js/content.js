@@ -425,7 +425,25 @@
       attributeFilter: ['dark']
     });
 
-    // 4. Prefetch thumbnail color early on yt-navigate-start before watch page finishes rendering
+    // 4. Prefetch thumbnail color early on hover intent (120ms) & yt-navigate-start
+    let hoverTimer = 0;
+    let lastHoveredVid = null;
+    document.addEventListener('pointerover', (event) => {
+      if (!state.settings.enabled || !state.settings.dynamicColor) return;
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const link = target.closest('a[href*="/watch?v="]');
+      if (!link) return;
+      const vid = getWatchVideoId(link.href);
+      if (!vid || vid === lastHoveredVid || videoColorCache.has(vid)) return;
+      if (hoverTimer) window.clearTimeout(hoverTimer);
+      hoverTimer = window.setTimeout(() => {
+        hoverTimer = 0;
+        lastHoveredVid = vid;
+        prefetchVideoColor(vid);
+      }, 120);
+    }, { passive: true });
+
     window.addEventListener('yt-navigate-start', (event) => {
       try {
         const nextVid = event && event.detail && event.detail.endpoint &&

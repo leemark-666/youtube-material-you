@@ -4,6 +4,22 @@
 
 ---
 
+## [v1.1.0] 深度优化版（Official Release）— 2026-12-10
+
+### 🔧 缺陷修复
+- **修复搜索框聚焦时左侧放大镜图标重叠挡字问题**：拆分未聚焦（`18px`）与聚焦态（`46px`）左内边距，为 `.ytSearchboxComponentInnerSearchIcon` 留出完整间距并着色为莫奈主色，同时优化右侧清空按钮交互态。
+- **修复搜索栏焦点外发光在输入框与搜索按钮之间断裂**：将焦点光环整合至外层 `.ytSearchboxComponentInputContainerIsFocused`，使整个搜索胶囊呈现完整一体的 Pixel 焦点光环，并美化下拉搜索联想词圆角行与高亮配色。
+- **修复分类标签（Filter Chips）双层嵌套边框**：外层 `yt-chip-cloud-chip-renderer` 去重归零，仅在内层 `.ytChipShapeChip` 渲染单层锐利 M3 胶囊描边。
+- **修复首页视频卡片频道名被误染为主题高亮色**：区分 `.ytAttributedStringLinkInheritColor` 频道链接与真正的话题标签/CTA 链接，使频道名保持克制的次级元数据色并在悬停时自然提亮。
+
+### ⚡ 性能与交互深度优化
+- **视频卡片 120ms 悬停意图预取**：鼠标在视频卡片上停留满 `120ms` 即静默预取 2 KB 封面主色，点击进入播放页时莫奈色板已在内存中就绪，切页 0 等待。
+- **`chrome.storage.session` 跨休眠持久取色缓存**：将后台 Service Worker 的 LRU 取色缓存同步至浏览器会话级内存，即使 MV3 后台空闲休眠重启也不丢失已提取的视频主色。
+- **水波纹滚动自动消隐与精准裁剪**：监听 `wheel` / `scroll` 在页面滚动瞬间自动淡出固定层水波纹，杜绝波纹悬空错位；同时收紧分类 Chip 与新版 `yt-lockup-view-model` 缩略图的水波纹命中边界。
+- **全站细节收口**：补齐 2026 新版驼峰缩略图（`.ytThumbnailViewModelHost`）、时长徽章（`.ytBadgeShapeThumbnailDefault`）、卡片内层悬停遮罩圆角裁切，以及底部 Toast / Tooltip 的 M3 反色胶囊样式。
+
+---
+
 ## [v1.0.0] 正式版（Official Release）— 2026-12-09
 
 ### ✨ 新增与架构升级

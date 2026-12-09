@@ -3,9 +3,15 @@
    Supports both YouTube 2026 camelCase Wiz classes & legacy kebab-case classes
    ========================================================================== */
 
-/* Category Filter Chips (M3 Filter Chips) */
-html[data-ytmy-enabled="true"] yt-chip-cloud-chip-renderer,
-html[data-ytmy-enabled="true"] .ytChipShapeChip {
+/* Category Filter Chips (M3 Filter Chips — single border, no nested double box) */
+html[data-ytmy-enabled="true"] yt-chip-cloud-chip-renderer:has(.ytChipShapeChip) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-ytmy-enabled="true"] .ytChipShapeChip,
+html[data-ytmy-enabled="true"] yt-chip-cloud-chip-renderer:not(:has(.ytChipShapeChip)) {
   border-radius: var(--m3-radius-sm) !important;
   border: 1px solid var(--m3-outline-variant) !important;
   background-color: var(--m3-surface-container-low) !important;
@@ -13,21 +19,27 @@ html[data-ytmy-enabled="true"] .ytChipShapeChip {
   font-weight: 500 !important;
 }
 
-html[data-ytmy-enabled="true"] yt-chip-cloud-chip-renderer:hover,
-html[data-ytmy-enabled="true"] .ytChipShapeChip:hover {
+html[data-ytmy-enabled="true"] .ytChipShapeText {
+  color: inherit !important;
+}
+
+html[data-ytmy-enabled="true"] .ytChipShapeChip:hover,
+html[data-ytmy-enabled="true"] yt-chip-cloud-chip-renderer:not(:has(.ytChipShapeChip)):hover {
   background-color: var(--m3-surface-container-high) !important;
   border-color: var(--m3-outline) !important;
 }
 
-html[data-ytmy-enabled="true"] yt-chip-cloud-chip-renderer[selected],
-html[data-ytmy-enabled="true"] .ytChipShapeActive {
+html[data-ytmy-enabled="true"] .ytChipShapeChip.ytChipShapeActive,
+html[data-ytmy-enabled="true"] yt-chip-cloud-chip-renderer[selected] .ytChipShapeChip,
+html[data-ytmy-enabled="true"] yt-chip-cloud-chip-renderer[selected]:not(:has(.ytChipShapeChip)) {
   background-color: var(--m3-primary-container) !important;
   color: var(--m3-on-primary-container) !important;
   border-color: transparent !important;
   font-weight: 600 !important;
 }
 
-html[data-ytmy-enabled="true"] yt-chip-cloud-chip-renderer[selected] #text.yt-chip-cloud-chip-renderer {
+html[data-ytmy-enabled="true"] yt-chip-cloud-chip-renderer[selected] #text.yt-chip-cloud-chip-renderer,
+html[data-ytmy-enabled="true"] .ytChipShapeChip.ytChipShapeActive .ytChipShapeText {
   color: var(--m3-on-primary-container) !important;
 }
 
@@ -62,24 +74,42 @@ html[data-ytmy-enabled="true"] a#video-title-link {
 }
 
 html[data-ytmy-enabled="true"] .ytContentMetadataViewModelMetadataText,
+html[data-ytmy-enabled="true"] .ytContentMetadataViewModelMetadataText a.ytAttributedStringLinkInheritColor,
 html[data-ytmy-enabled="true"] .yt-content-metadata-view-model__metadata-text,
 html[data-ytmy-enabled="true"] .yt-content-metadata-view-model-wiz__metadata-text,
-html[data-ytmy-enabled="true"] .ytContentMetadataViewModelLeadingIcon {
+html[data-ytmy-enabled="true"] .ytContentMetadataViewModelLeadingIcon,
+html[data-ytmy-enabled="true"] .ytContentMetadataViewModelIcon,
+html[data-ytmy-enabled="true"] .ytContentMetadataViewModelDelimiter {
   color: var(--m3-on-surface-variant) !important;
 }
 
-/* Rounded Thumbnails Across Feed, Search & Watch Sidebar */
+html[data-ytmy-enabled="true"] .ytContentMetadataViewModelMetadataText a.ytAttributedStringLinkInheritColor:hover {
+  color: var(--m3-on-surface) !important;
+}
+
+/* Clip internal YouTube touch-feedback overlay neatly inside rounded cards */
+html[data-ytmy-enabled="true"] .ytLockupViewModelHost > yt-touch-feedback-shape,
+html[data-ytmy-enabled="true"] .ytLockupViewModelHost > yt-touch-feedback-shape .ytSpecTouchFeedbackShapeStroke,
+html[data-ytmy-enabled="true"] .ytLockupViewModelHost > yt-touch-feedback-shape .ytSpecTouchFeedbackShapeFill {
+  border-radius: var(--m3-radius-md) !important;
+}
+
+/* Rounded Thumbnails Across Feed, Search & Watch Sidebar (2026 camelCase + legacy) */
 html[data-ytmy-enabled="true"] ytd-thumbnail a#thumbnail.ytd-thumbnail,
 html[data-ytmy-enabled="true"] ytd-thumbnail.ytd-rich-grid-media,
+html[data-ytmy-enabled="true"] a.ytLockupViewModelContentImage,
 html[data-ytmy-enabled="true"] yt-thumbnail-view-model,
+html[data-ytmy-enabled="true"] .ytThumbnailViewModelHost,
+html[data-ytmy-enabled="true"] .ytThumbnailViewModelImage,
 html[data-ytmy-enabled="true"] .yt-thumbnail-view-model--aspect-ratio-16-by-9,
 html[data-ytmy-enabled="true"] ytd-playlist-thumbnail {
   border-radius: var(--m3-radius-md) !important;
   overflow: hidden !important;
 }
 
-/* Duration Badges -> M3 Pill Style */
+/* Duration Badges -> M3 Pill Style (2026 camelCase + legacy) */
 html[data-ytmy-enabled="true"] ytd-thumbnail-overlay-time-status-renderer,
+html[data-ytmy-enabled="true"] badge-shape.ytBadgeShapeThumbnailDefault,
 html[data-ytmy-enabled="true"] badge-shape.badge-shape-wiz--thumbnail-default {
   border-radius: var(--m3-radius-xs) !important;
   padding: 2px 7px !important;
@@ -339,9 +369,25 @@ html[data-ytmy-enabled="true"] tp-yt-paper-item:hover {
   color: var(--m3-on-secondary-container) !important;
 }
 
-/* Links & Hashtags Accented with Monet Primary */
-html[data-ytmy-enabled="true"] a.yt-core-attributed-string__link--call-to-action-color,
-html[data-ytmy-enabled="true"] a.ytAttributedStringLinkCallToActionColor,
+/* Links & Hashtags Accented with Monet Primary (excludes inherit-color channel metadata links) */
+html[data-ytmy-enabled="true"] a.yt-core-attributed-string__link--call-to-action-color:not(.yt-core-attributed-string--link-inherit-color),
+html[data-ytmy-enabled="true"] a.ytAttributedStringLinkCallToActionColor:not(.ytAttributedStringLinkInheritColor),
 html[data-ytmy-enabled="true"] #super-title a.yt-simple-endpoint {
   color: var(--m3-primary) !important;
+}
+
+/* M3 Inverse Snackbars / Toasts & Tooltips */
+html[data-ytmy-enabled="true"] tp-yt-paper-toast,
+html[data-ytmy-enabled="true"] yt-notification-action-renderer tp-yt-paper-toast {
+  background-color: var(--m3-inverse-surface) !important;
+  color: var(--m3-inverse-on-surface) !important;
+  border-radius: var(--m3-radius-md) !important;
+  box-shadow: var(--m3-elev-3) !important;
+}
+
+html[data-ytmy-enabled="true"] tp-yt-paper-tooltip #tooltip {
+  background-color: var(--m3-inverse-surface) !important;
+  color: var(--m3-inverse-on-surface) !important;
+  border-radius: var(--m3-radius-xs) !important;
+  font-weight: 500 !important;
 }

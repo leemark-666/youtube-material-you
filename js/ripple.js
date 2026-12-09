@@ -5,13 +5,16 @@
     'button',
     '.ytSpecButtonShapeNextHost',
     'yt-button-shape a',
-    'yt-chip-cloud-chip-renderer',
+    '.ytChipShapeChip',
+    'yt-chip-cloud-chip-renderer:not(:has(.ytChipShapeChip))',
+    '.ytSuggestionComponentSuggestion',
     'ytd-guide-entry-renderer a#endpoint',
     'ytd-mini-guide-entry-renderer a#endpoint',
     'tp-yt-paper-item',
     'ytd-menu-service-item-renderer',
     'ytd-toggle-menu-service-item-renderer',
     'ytd-compact-link-renderer a#endpoint',
+    'a.ytLockupViewModelContentImage',
     'ytd-thumbnail a#thumbnail',
     '.ytmy-ripple-target'
   ].join(', ');
@@ -89,6 +92,8 @@
     const detachListeners = () => {
       window.removeEventListener('pointerup', onRelease, true);
       window.removeEventListener('pointercancel', onRelease, true);
+      window.removeEventListener('wheel', fadeOut, true);
+      window.removeEventListener('scroll', fadeOut, true);
     };
 
     const removeOverlay = () => {
@@ -102,17 +107,17 @@
       overlay.remove();
     };
 
-    const fadeOut = () => {
+    function fadeOut() {
       if (released) return;
       released = true;
       detachListeners();
       wave.classList.add('ytmy-ripple-fade');
-      removeTimer = window.setTimeout(removeOverlay, 300);
-    };
+      removeTimer = window.setTimeout(removeOverlay, 280);
+    }
 
     function onRelease() {
       detachListeners();
-      releaseDelayTimer = window.setTimeout(fadeOut, 95);
+      releaseDelayTimer = window.setTimeout(fadeOut, 90);
     }
 
     window.requestAnimationFrame(() => {
@@ -123,8 +128,10 @@
 
     window.addEventListener('pointerup', onRelease, true);
     window.addEventListener('pointercancel', onRelease, true);
+    window.addEventListener('wheel', fadeOut, { capture: true, passive: true });
+    window.addEventListener('scroll', fadeOut, { capture: true, passive: true });
     autoFadeTimer = window.setTimeout(fadeOut, 440);
-    hardRemoveTimer = window.setTimeout(removeOverlay, 880);
+    hardRemoveTimer = window.setTimeout(removeOverlay, 860);
   }
 
   function setEnabled(next) {

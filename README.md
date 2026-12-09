@@ -8,7 +8,7 @@
 
 *Bring native Android 14–16 Material You (Monet dynamic color, 0ms system Light/Dark sync, pill navigation & M3 ripples) to YouTube Web.*
 
-![Version](https://img.shields.io/badge/version-1.0.0-4285F4?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-1.1.0-4285F4?style=for-the-badge)
 ![Manifest](https://img.shields.io/badge/Chrome-Manifest%20V3-34A853?style=for-the-badge&logo=googlechrome&logoColor=white)
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-6750A4?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-B35C1E?style=for-the-badge)
@@ -43,7 +43,7 @@
 ## 🚀 安装方法（Chrome / Edge / Brave）
 
 ### 方式一：下载正式版 Release 压缩包（推荐）
-1. 前往本仓库右侧的 **[Releases](../../releases)** 页面，下载 **`yt-material-you-v1.0.0.zip`** 并解压到本地固定文件夹。
+1. 前往本仓库右侧的 **[Releases](../../releases)** 页面，下载 **`yt-material-you-v1.1.0.zip`** 并解压到本地固定文件夹。
 2. 在浏览器地址栏输入 `chrome://extensions/`（Edge 为 `edge://extensions/`），开启右上角 **开发者模式**。
 3. 点击 **加载已解压的扩展程序**，选择解压后的文件夹即可。
 4. 打开 [YouTube](https://www.youtube.com/) 即可自动生效；点击浏览器右上角扩展图标可实时调色与切换所有选项（无需刷新页面）。

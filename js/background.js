@@ -3,8 +3,43 @@
 const VIDEO_ID_RE = /^[A-Za-z0-9_-]{11}$/;
 const MAX_CACHE_ENTRIES = 80;
 const FETCH_TIMEOUT_MS = 2500;
+const SESSION_CACHE_KEY = 'ytmy_thumb_lru_v1';
 const colorCache = new Map();
 const inFlight = new Map();
+let sessionSaveTimer = 0;
+
+// Hydrate LRU cache from chrome.storage.session so MV3 Service Worker sleep never loses warm colors
+const sessionHydrated = (async () => {
+  try {
+    if (!chrome.storage || !chrome.storage.session) return;
+    const stored = await chrome.storage.session.get(SESSION_CACHE_KEY);
+    const entries = stored && stored[SESSION_CACHE_KEY];
+    if (Array.isArray(entries)) {
+      for (const item of entries) {
+        if (Array.isArray(item) && typeof item[0] === 'string' && !colorCache.has(item[0])) {
+          colorCache.set(item[0], item[1]);
+        }
+      }
+    }
+  } catch (_err) {
+    // ignore if session storage unavailable
+  }
+})();
+
+function scheduleSessionPersist() {
+  if (!chrome.storage || !chrome.storage.session) return;
+  if (sessionSaveTimer) clearTimeout(sessionSaveTimer);
+  sessionSaveTimer = setTimeout(() => {
+    sessionSaveTimer = 0;
+    try {
+      chrome.storage.session.set({
+        [SESSION_CACHE_KEY]: Array.from(colorCache.entries())
+      });
+    } catch (_err) {
+      // ignore quota errors
+    }
+  }, 300);
+}
 
 function setCache(videoId, value) {
   if (colorCache.has(videoId)) {
@@ -15,6 +50,7 @@ function setCache(videoId, value) {
     const oldestKey = colorCache.keys().next().value;
     colorCache.delete(oldestKey);
   }
+  scheduleSessionPersist();
 }
 
 function rgbToHsl(r, g, b) {
@@ -176,6 +212,8 @@ async function fetchThumbnailColor(videoId) {
   if (!VIDEO_ID_RE.test(videoId)) {
     return null;
   }
+
+  await sessionHydrated;
 
   if (colorCache.has(videoId)) {
     const cached = colorCache.get(videoId);
